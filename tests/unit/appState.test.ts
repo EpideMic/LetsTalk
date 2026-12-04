@@ -28,8 +28,10 @@ function baseState(session: GameSession | null = null): AppState {
       language: 'en',
       theme: 'system',
       selectedCategoryIds: ['a', 'b'],
+      sessionLength: 'all',
     },
     session,
+    seenQuestionIds: [],
     notices: [],
     hasNavigated: false,
   };
@@ -118,6 +120,7 @@ describe('loadInitialState', () => {
       language: 'de',
       theme: 'system',
       selectedCategoryIds: ['a', 'b', 'c'],
+      sessionLength: 15,
     });
     expect(state.session).toBeNull();
     expect(state.notices).toEqual([]);

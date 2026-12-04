@@ -1,6 +1,9 @@
 import {
   LANGUAGES,
+  DEFAULT_SESSION_LENGTH,
+  HISTORY_SCHEMA_VERSION,
   PREFERENCES_SCHEMA_VERSION,
+  SESSION_LENGTHS,
   SESSION_SCHEMA_VERSION,
   SESSION_STATUSES,
   THEMES,
@@ -9,6 +12,8 @@ import {
   type Language,
   type ThemePreference,
   type UserPreferences,
+  type QuestionHistory,
+  type SessionLength,
 } from './models';
 
 type UnknownRecord = Record<string, unknown>;
@@ -169,7 +174,7 @@ export function parseSession(value: unknown): GameSession | null {
 /** Parses and validates stored preferences. Returns null if the data is not valid. */
 export function parsePreferences(value: unknown): UserPreferences | null {
   if (!isRecord(value)) return null;
-  const { schemaVersion, language, theme, selectedCategoryIds } = value;
+  const { schemaVersion, language, theme, selectedCategoryIds, sessionLength } = value;
   if (schemaVersion !== PREFERENCES_SCHEMA_VERSION) return null;
   if (!isLanguage(language) || !isTheme(theme) || !isStringArray(selectedCategoryIds)) return null;
   return {
@@ -177,5 +182,18 @@ export function parsePreferences(value: unknown): UserPreferences | null {
     language,
     theme,
     selectedCategoryIds: Array.from(new Set(selectedCategoryIds)),
+    // Added in 0.3: older preferences don't have it, so fall back to the default.
+    sessionLength: isSessionLength(sessionLength) ? sessionLength : DEFAULT_SESSION_LENGTH,
   };
+}
+
+export function isSessionLength(value: unknown): value is SessionLength {
+  return (SESSION_LENGTHS as readonly unknown[]).includes(value);
+}
+
+export function parseHistory(value: unknown): QuestionHistory | null {
+  if (!isRecord(value)) return null;
+  const { schemaVersion, seenQuestionIds } = value;
+  if (schemaVersion !== HISTORY_SCHEMA_VERSION || !isStringArray(seenQuestionIds)) return null;
+  return { schemaVersion, seenQuestionIds: Array.from(new Set(seenQuestionIds)) };
 }

@@ -43,7 +43,13 @@ describe('parseSession', () => {
 });
 
 describe('parsePreferences', () => {
-  const valid = { schemaVersion: 1, language: 'de', theme: 'dark', selectedCategoryIds: ['a'] };
+  const valid = {
+    schemaVersion: 1,
+    language: 'de',
+    theme: 'dark',
+    selectedCategoryIds: ['a'],
+    sessionLength: 30,
+  };
 
   it('accepts valid preferences', () => {
     expect(parsePreferences(valid)).toEqual(valid);
@@ -68,6 +74,7 @@ describe('AppStorage', () => {
       language: 'en',
       theme: 'light',
       selectedCategoryIds: ['a'],
+      sessionLength: 30,
     });
     expect(store.getItem(SESSION_KEY)).not.toBeNull();
     expect(store.getItem(PREFERENCES_KEY)).not.toBeNull();

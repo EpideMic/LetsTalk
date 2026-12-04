@@ -735,6 +735,15 @@ input {
   margin-bottom: var(--space);
 }
 
+.field-compact {
+  gap: calc(var(--space) / 2);
+}
+
+.field-compact legend {
+  font-size: 0.875rem;
+  margin-bottom: calc(var(--space) / 2);
+}
+
 .segmented {
   display: flex;
   gap: calc(var(--space) / 2);

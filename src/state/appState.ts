@@ -2,12 +2,16 @@ import {
   endSession,
   isResumable,
   nextQuestion,
+  recordSeen,
   reconcileSession,
   previousQuestion,
 } from '../domain/gameEngine';
 import {
+  DEFAULT_SESSION_LENGTH,
+  HISTORY_LIMIT,
   PREFERENCES_SCHEMA_VERSION,
   type Catalog,
+  type SessionLength,
   type GameSession,
   type Language,
   type ThemePreference,
@@ -31,6 +35,8 @@ export interface AppState {
   returnTo: Screen;
   preferences: UserPreferences;
   session: GameSession | null;
+  /** Questions talked about in earlier games, oldest first (device only). */
+  seenQuestionIds: string[];
   notices: NoticeKey[];
   /** True once the user has moved between screens (used for focus management). */
   hasNavigated: boolean;
@@ -44,6 +50,7 @@ export type AppAction =
   | { type: 'setTheme'; theme: ThemePreference }
   | { type: 'toggleCategory'; categoryId: string }
   | { type: 'setCategories'; categoryIds: string[] }
+  | { type: 'setSessionLength'; length: SessionLength }
   | { type: 'startSession'; session: GameSession }
   | { type: 'next'; expectedIndex: number; expectedQuestionId?: string; now?: string }
   | { type: 'previous'; expectedIndex: number; expectedQuestionId?: string; now?: string }
@@ -101,6 +108,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         ...state,
         preferences: { ...state.preferences, selectedCategoryIds: [...action.categoryIds] },
       };
+    case 'setSessionLength':
+      return { ...state, preferences: { ...state.preferences, sessionLength: action.length } };
     case 'startSession':
       return {
         ...state,
@@ -122,9 +131,16 @@ function reduce(state: AppState, action: AppAction): AppState {
         action.expectedQuestionId,
       );
       if (session === state.session) return state;
+      const talkedAbout =
+        action.type === 'next'
+          ? state.session.questionOrder[state.session.currentIndex]
+          : undefined;
       return {
         ...state,
         session,
+        seenQuestionIds: talkedAbout
+          ? recordSeen(state.seenQuestionIds, talkedAbout, HISTORY_LIMIT)
+          : state.seenQuestionIds,
         screen: session.status === 'completed' ? 'completion' : state.screen,
       };
     }
@@ -151,6 +167,7 @@ export function defaultPreferences(
     language: detectLanguage(browserLanguages),
     theme: 'system',
     selectedCategoryIds: catalog.categories.map((c) => c.id),
+    sessionLength: DEFAULT_SESSION_LENGTH,
   };
 }
 
@@ -197,7 +214,20 @@ export function loadInitialState(
     notices.push('invalidSession');
   }
 
+  // The history only steers which questions come first; if it is unreadable it
+  // is simply started again, without a notice.
+  const storedHistory = storage.loadHistory();
+  const seenQuestionIds = storedHistory.status === 'ok' ? storedHistory.value.seenQuestionIds : [];
+
   if (!storage.persistent) notices.unshift('storageUnavailable');
 
-  return { screen: 'home', returnTo: 'home', preferences, session, notices, hasNavigated: false };
+  return {
+    screen: 'home',
+    returnTo: 'home',
+    preferences,
+    session,
+    seenQuestionIds,
+    notices,
+    hasNavigated: false,
+  };
 }

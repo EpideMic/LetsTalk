@@ -76,6 +76,38 @@ export class EmptyPoolError extends Error {
 }
 
 /**
+ * Picks `count` questions from an already shuffled list: unseen questions
+ * first, then the least recently seen ones (shuffled among themselves).
+ */
+function pickQuestions(
+  shuffledIds: string[],
+  count: number,
+  seenQuestionIds: readonly string[] | undefined,
+  random: RandomFn,
+): string[] {
+  if (!seenQuestionIds || seenQuestionIds.length === 0) return shuffledIds.slice(0, count);
+  const seenRank = new Map(seenQuestionIds.map((id, index) => [id, index]));
+  const unseen = shuffledIds.filter((id) => !seenRank.has(id));
+  if (unseen.length >= count) return unseen.slice(0, count);
+  const leastRecent = shuffledIds
+    .filter((id) => seenRank.has(id))
+    .sort((a, b) => (seenRank.get(a) ?? 0) - (seenRank.get(b) ?? 0))
+    .slice(0, count - unseen.length);
+  return [...unseen, ...shuffle(leastRecent, random)];
+}
+
+/** Records a talked-about question as most recently seen. */
+export function recordSeen(
+  seenQuestionIds: readonly string[],
+  id: string,
+  limit: number,
+): string[] {
+  const next = seenQuestionIds.filter((seen) => seen !== id);
+  next.push(id);
+  return next.length > limit ? next.slice(next.length - limit) : next;
+}
+
+/**
  * Creates a new active session. The full question order is shuffled once and
  * persisted; gameplay walks through it with Next and Back.
  */
@@ -93,15 +125,17 @@ export function createSession(
   if (eligible.length === 0) throw new EmptyPoolError();
 
   const timestamp = (deps.now ?? defaultNow)();
+  const ids = shuffle(
+    eligible.map((q) => q.id),
+    random,
+  );
+  const limit = config.length === undefined || config.length === 'all' ? ids.length : config.length;
   return {
     id: (deps.createId ?? defaultCreateId)(),
     schemaVersion: SESSION_SCHEMA_VERSION,
     catalogVersion: catalog.catalogVersion,
     selectedCategoryIds,
-    questionOrder: shuffle(
-      eligible.map((q) => q.id),
-      random,
-    ),
+    questionOrder: pickQuestions(ids, Math.min(limit, ids.length), config.seenQuestionIds, random),
     currentIndex: 0,
     skippedQuestionIds: [],
     status: 'active',

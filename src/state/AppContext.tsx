@@ -9,7 +9,13 @@ import {
   type ReactNode,
 } from 'react';
 import { createSession, EmptyPoolError } from '../domain/gameEngine';
-import type { Catalog, Category, Language, RandomFn } from '../domain/models';
+import {
+  HISTORY_SCHEMA_VERSION,
+  type Catalog,
+  type Category,
+  type Language,
+  type RandomFn,
+} from '../domain/models';
 import { translate, translatePlural, type MessageKey, type Params, type PluralKey } from '../i18n';
 import type { AppStorage } from '../infrastructure/storage';
 import { appReducer, loadInitialState, type AppAction, type AppState } from './appState';
@@ -49,9 +55,10 @@ export function AppProvider({
   );
 
   // Persist after every session transition and preference change.
-  const lastSaved = useRef<{ session: unknown; preferences: unknown }>({
+  const lastSaved = useRef<{ session: unknown; preferences: unknown; history: unknown }>({
     session: undefined,
     preferences: undefined,
+    history: state.seenQuestionIds,
   });
   useEffect(() => {
     if (lastSaved.current.session === state.session) return;
@@ -64,6 +71,14 @@ export function AppProvider({
     lastSaved.current.preferences = state.preferences;
     storage.savePreferences(state.preferences);
   }, [state.preferences, storage]);
+  useEffect(() => {
+    if (lastSaved.current.history === state.seenQuestionIds) return;
+    lastSaved.current.history = state.seenQuestionIds;
+    storage.saveHistory({
+      schemaVersion: HISTORY_SCHEMA_VERSION,
+      seenQuestionIds: state.seenQuestionIds,
+    });
+  }, [state.seenQuestionIds, storage]);
 
   const dispatch = rawDispatch;
 
@@ -88,7 +103,15 @@ export function AppProvider({
   const startNewSession = useCallback(
     (categoryIds: readonly string[]) => {
       try {
-        const session = createSession({ selectedCategoryIds: [...categoryIds] }, catalog, random);
+        const session = createSession(
+          {
+            selectedCategoryIds: [...categoryIds],
+            length: state.preferences.sessionLength,
+            seenQuestionIds: state.seenQuestionIds,
+          },
+          catalog,
+          random,
+        );
         dispatch({ type: 'startSession', session });
       } catch (error) {
         // No playable questions left (e.g. after a content update): let the user pick again.
@@ -96,7 +119,7 @@ export function AppProvider({
         dispatch({ type: 'navigate', screen: 'categories' });
       }
     },
-    [catalog, random, dispatch],
+    [catalog, random, dispatch, state.preferences.sessionLength, state.seenQuestionIds],
   );
 
   const categoriesById = useMemo(

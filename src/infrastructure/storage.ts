@@ -1,8 +1,9 @@
-import type { GameSession, UserPreferences } from '../domain/models';
-import { parsePreferences, parseSession } from '../domain/validation';
+import type { GameSession, QuestionHistory, UserPreferences } from '../domain/models';
+import { parseHistory, parsePreferences, parseSession } from '../domain/validation';
 
 export const SESSION_KEY = 'lets-talk:session';
 export const PREFERENCES_KEY = 'lets-talk:preferences';
+export const HISTORY_KEY = 'lets-talk:history';
 
 /** Minimal key-value contract, satisfied by window.localStorage and by the in-memory fallback. */
 export interface KeyValueStore {
@@ -132,5 +133,13 @@ export class AppStorage {
 
   savePreferences(preferences: UserPreferences): void {
     this.write(PREFERENCES_KEY, preferences);
+  }
+
+  loadHistory(): LoadResult<QuestionHistory> {
+    return this.read(HISTORY_KEY, parseHistory);
+  }
+
+  saveHistory(history: QuestionHistory): void {
+    this.write(HISTORY_KEY, history);
   }
 }

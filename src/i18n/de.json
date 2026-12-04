@@ -15,6 +15,8 @@
   "categories.count.other": "{count} Fragen verfügbar",
   "categories.selectAll": "Alle",
   "categories.selectNone": "Keine",
+  "categories.length": "Fragen pro Spiel",
+  "categories.lengthAll": "Alle",
   "categories.none": "Wählt mindestens eine Kategorie, um zu starten.",
   "categories.start": "Los geht’s",
   "categories.questionsInCategory.one": "{count} Frage",

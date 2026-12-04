@@ -21,6 +21,7 @@ async function openFresh(page: Page, language = 'en') {
               'discussion',
               'humor',
             ],
+            sessionLength: 'all',
           }),
         );
       }

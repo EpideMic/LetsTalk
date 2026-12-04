@@ -6,6 +6,7 @@ import { catalog } from '../../src/data/catalog';
 import {
   AppStorage,
   MemoryStore,
+  HISTORY_KEY,
   PREFERENCES_KEY,
   SESSION_KEY,
 } from '../../src/infrastructure/storage';
@@ -76,6 +77,33 @@ describe('category selection', () => {
     expect(screen.getByText('150 questions available')).toBeInTheDocument();
   });
 
+  it('lets players choose the game length, 15 by default', async () => {
+    const { user, store } = setup();
+    await user.click(screen.getByRole('button', { name: 'Start game' }));
+    expect(screen.getByRole('radio', { name: '15' })).toBeChecked();
+    await user.click(screen.getByRole('radio', { name: '30' }));
+    await user.click(screen.getByRole('button', { name: /Let’s talk/ }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 30' })).toBeInTheDocument();
+    expect(JSON.parse(store!.getItem(PREFERENCES_KEY)!).sessionLength).toBe(30);
+  });
+
+  it('starts the next game with questions not talked about yet', async () => {
+    const { user, store } = setup();
+    await startGame(user);
+    const first = JSON.parse(store!.getItem(SESSION_KEY)!).questionOrder.slice(0, 3);
+    for (let i = 0; i < 3; i++) {
+      await user.click(screen.getByRole('button', { name: 'Next question' }));
+    }
+    expect(JSON.parse(store!.getItem(HISTORY_KEY)!).seenQuestionIds).toEqual(first);
+    await user.click(screen.getByRole('button', { name: 'End game' }));
+    await user.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'End game' }),
+    );
+    await startGame(user);
+    const next = JSON.parse(store!.getItem(SESSION_KEY)!).questionOrder;
+    expect(next.some((id: string) => first.includes(id))).toBe(false);
+  });
+
   it('disables start and explains when no category is selected', async () => {
     const { user } = setup();
     await user.click(screen.getByRole('button', { name: 'Start game' }));
@@ -113,15 +141,13 @@ describe('gameplay', () => {
   it('shows the first question with category and progress (AC1)', async () => {
     const { user, store } = setup();
     await startGame(user);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 15' })).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
     expect(questionText()).toMatch(/\?$/);
     expect(document.querySelector('.category-chip')?.textContent).toBeTruthy();
     const saved = JSON.parse(store!.getItem(SESSION_KEY)!);
     expect(saved.status).toBe('active');
-    expect(saved.questionOrder).toHaveLength(150);
+    expect(saved.questionOrder).toHaveLength(15);
   });
 
   it('advances with next, goes back with back, and persists each step', async () => {
@@ -132,16 +158,12 @@ describe('gameplay', () => {
     await user.click(screen.getByRole('button', { name: 'Next question' }));
     const second = questionText();
     expect(second).not.toBe(first);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 2 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 2 of 15' })).toBeInTheDocument();
     expect(JSON.parse(store!.getItem(SESSION_KEY)!).currentIndex).toBe(1);
 
     await user.click(screen.getByRole('button', { name: 'Back' }));
     expect(questionText()).toBe(first);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 15' })).toBeInTheDocument();
     expect(JSON.parse(store!.getItem(SESSION_KEY)!).currentIndex).toBe(0);
     expect(screen.queryByRole('button', { name: 'Skip' })).not.toBeInTheDocument();
   });
@@ -186,7 +208,7 @@ describe('gameplay', () => {
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(screen.getByRole('radio', { name: 'Deutsch' }));
     await user.click(screen.getByRole('button', { name: 'Zurück' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Frage 2 von 150' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Frage 2 von 15' })).toBeInTheDocument();
     const german = questionText();
     expect(german).not.toBe(english);
     const match = catalog.questions.find((x) => x.text.en === english);
@@ -223,6 +245,7 @@ describe('completion', () => {
         language: 'en',
         theme: 'system',
         selectedCategoryIds: ['humor'],
+        sessionLength: 'all',
       }),
     );
     const { user } = setup({ store });
@@ -257,7 +280,7 @@ describe('returning user', () => {
 
     const second = setup({ store: first.store });
     const resume = screen.getByRole('button', { name: /Resume game/ });
-    expect(resume).toHaveTextContent('Question 3 of 150');
+    expect(resume).toHaveTextContent('Question 3 of 15');
     await second.user.click(resume);
     expect(questionText()).toBe(current);
   });
@@ -276,9 +299,7 @@ describe('returning user', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Keep current game' }));
     expect(JSON.parse(store!.getItem(SESSION_KEY)!).id).toBe(originalId);
     // Keeping the current game returns to it.
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 15' })).toBeInTheDocument();
 
     // Reopen the app (Home), then replace the game for real.
     second.unmount();
@@ -287,9 +308,7 @@ describe('returning user', () => {
     await user.click(screen.getByRole('button', { name: /Let’s talk/ }));
     await user.click(screen.getByRole('button', { name: 'Start new game' }));
     expect(JSON.parse(store!.getItem(SESSION_KEY)!).id).not.toBe(originalId);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 15' })).toBeInTheDocument();
   });
 
   it('shows a notice for invalid stored data and can dismiss it', async () => {
@@ -305,9 +324,7 @@ describe('returning user', () => {
     const { user } = setup({ store: null });
     expect(screen.getByText(/Progress can’t be saved/)).toBeInTheDocument();
     await startGame(user);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 15' })).toBeInTheDocument();
   });
 });
 

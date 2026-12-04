@@ -11,6 +11,11 @@ export type ThemePreference = (typeof THEMES)[number];
 
 export type LocalizedText = Record<Language, string>;
 
+/** How many questions a new game has; 'all' uses every eligible question. */
+export const SESSION_LENGTHS = [15, 30, 'all'] as const;
+export type SessionLength = (typeof SESSION_LENGTHS)[number];
+export const DEFAULT_SESSION_LENGTH: SessionLength = 15;
+
 export interface Question {
   id: string;
   categoryId: string;
@@ -52,10 +57,25 @@ export interface UserPreferences {
   language: Language;
   theme: ThemePreference;
   selectedCategoryIds: string[];
+  sessionLength: SessionLength;
 }
 
 export interface SessionConfig {
   selectedCategoryIds: string[];
+  /** Number of questions in the game. Defaults to all eligible questions. */
+  length?: SessionLength;
+  /**
+   * Questions seen in earlier games, oldest first. Unseen questions are
+   * preferred; when there are not enough, the least recently seen fill up.
+   */
+  seenQuestionIds?: readonly string[];
+}
+
+/** Questions shown in earlier games, kept on the device only. */
+export interface QuestionHistory {
+  schemaVersion: number;
+  /** Oldest first, most recently talked about last. */
+  seenQuestionIds: string[];
 }
 
 export interface Progress {
@@ -81,3 +101,6 @@ export type IdFn = () => string;
 
 export const SESSION_SCHEMA_VERSION = 1;
 export const PREFERENCES_SCHEMA_VERSION = 1;
+export const HISTORY_SCHEMA_VERSION = 1;
+/** Upper bound for the stored history. */
+export const HISTORY_LIMIT = 2000;

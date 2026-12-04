@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { SESSION_LENGTHS } from '../domain/models';
 import { Dialog } from '../components/Dialog';
 import { Icon, isIconName } from '../components/Icon';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -9,6 +10,8 @@ export function CategoryScreen() {
   const { state, dispatch, catalog, language, t, tp, startNewSession } = useApp();
   const [confirmReplace, setConfirmReplace] = useState(false);
   const countId = useId();
+  const lengthName = useId();
+  const { sessionLength } = state.preferences;
   const selected = state.preferences.selectedCategoryIds;
   const total = countEligibleQuestions(catalog, selected);
   const canStart = total > 0;
@@ -76,6 +79,23 @@ export function CategoryScreen() {
         </ul>
       </main>
       <div className="action-bar">
+        <fieldset className="field field-compact">
+          <legend>{t('categories.length')}</legend>
+          <div className="segmented">
+            {SESSION_LENGTHS.map((length) => (
+              <label key={length} className="segment">
+                <input
+                  type="radio"
+                  name={lengthName}
+                  value={length}
+                  checked={sessionLength === length}
+                  onChange={() => dispatch({ type: 'setSessionLength', length })}
+                />
+                <span>{length === 'all' ? t('categories.lengthAll') : length}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <p id={countId} className="pool-count" aria-live="polite">
           {canStart ? tp('categories.count', total) : t('categories.none')}
         </p>

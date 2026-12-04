@@ -13,6 +13,7 @@ import {
   reconcileSession,
   shuffle,
   previousQuestion,
+  recordSeen,
 } from '../../src/domain/gameEngine';
 import type { GameSession } from '../../src/domain/models';
 import { fixedId, fixedNow, makeCatalog, q, seededRandom } from './fixtures';
@@ -140,6 +141,38 @@ describe('createSession', () => {
     const second = createSession({ selectedCategoryIds: ['a', 'b'] }, catalog, random, deps);
     expect(first.id).not.toBe(second.id);
     expect(first.questionOrder).not.toEqual(second.questionOrder);
+  });
+});
+
+describe('game length and unseen-first', () => {
+  const big = makeCatalog(Array.from({ length: 20 }, (_, i) => q(`x${i}`, 'a')));
+  const make = (length: 15 | 30 | 'all', seen: string[] = []) =>
+    createSession(
+      { selectedCategoryIds: ['a'], length, seenQuestionIds: seen },
+      big,
+      seededRandom(5),
+    );
+
+  it('limits the deck to the chosen length', () => {
+    expect(make(15).questionOrder).toHaveLength(15);
+    // Fewer eligible questions than the length: all of them.
+    expect(make(30).questionOrder).toHaveLength(20);
+    expect(make('all').questionOrder).toHaveLength(20);
+  });
+
+  it('prefers questions that were not seen before', () => {
+    const seen = Array.from({ length: 10 }, (_, i) => `x${i}`);
+    const order = make(15, seen).questionOrder;
+    const unseen = order.filter((id) => !seen.includes(id));
+    expect(unseen).toHaveLength(10);
+    // The 10 unseen ones come first, then the 5 least recently seen.
+    expect(order.slice(0, 10).every((id) => !seen.includes(id))).toBe(true);
+    expect([...order.slice(10)].sort()).toEqual(['x0', 'x1', 'x2', 'x3', 'x4']);
+  });
+
+  it('records talked-about questions as most recent and caps the history', () => {
+    expect(recordSeen(['a', 'b', 'c'], 'a', 10)).toEqual(['b', 'c', 'a']);
+    expect(recordSeen(['a', 'b', 'c'], 'd', 3)).toEqual(['b', 'c', 'd']);
   });
 });
 
