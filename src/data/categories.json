@@ -1,0 +1,32 @@
+[
+  {
+    "id": "getting-to-know-you",
+    "name": { "en": "Getting to Know You", "de": "Kennenlernen" },
+    "icon": "wave",
+    "color": "sage"
+  },
+  {
+    "id": "personal",
+    "name": { "en": "Personal", "de": "Persönliches" },
+    "icon": "heart",
+    "color": "rose"
+  },
+  {
+    "id": "what-if",
+    "name": { "en": "What If", "de": "Was wäre wenn" },
+    "icon": "sparkle",
+    "color": "lavender"
+  },
+  {
+    "id": "discussion",
+    "name": { "en": "Discussion", "de": "Diskussion" },
+    "icon": "bubbles",
+    "color": "blue"
+  },
+  {
+    "id": "humor",
+    "name": { "en": "Humor", "de": "Humor" },
+    "icon": "smile",
+    "color": "amber"
+  }
+]
