@@ -35,7 +35,7 @@ describe('parseSession', () => {
     ['unknown status', (s) => ({ ...s, status: 'paused' })],
     ['active at the end', (s) => ({ ...s, currentIndex: 3 })],
     ['completed before the end', (s) => ({ ...s, status: 'completed', currentIndex: 1 })],
-    ['skipped id not consumed', (s) => ({ ...s, skippedQuestionIds: ['a1'] })],
+    ['skipped id not in the deck', (s) => ({ ...s, skippedQuestionIds: ['zzz'] })],
     ['non-string arrays', (s) => ({ ...s, questionOrder: [1, 2, 3] })],
   ])('rejects %s', (_, mutate) => {
     expect(parseSession(mutate(structuredClone(session)))).toBeNull();

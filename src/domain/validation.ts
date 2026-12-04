@@ -147,9 +147,9 @@ export function parseSession(value: unknown): GameSession | null {
   }
   if (status === 'active' && currentIndex >= questionOrder.length) return null;
   if (status === 'completed' && currentIndex !== questionOrder.length) return null;
-  const consumed = new Set(questionOrder.slice(0, currentIndex));
+  const inOrder = new Set(questionOrder);
   if (new Set(skippedQuestionIds).size !== skippedQuestionIds.length) return null;
-  if (!skippedQuestionIds.every((qid) => consumed.has(qid))) return null;
+  if (!skippedQuestionIds.every((qid) => inOrder.has(qid))) return null;
   if (typeof createdAt !== 'string' || typeof updatedAt !== 'string') return null;
 
   return {

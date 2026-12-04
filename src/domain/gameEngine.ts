@@ -77,7 +77,8 @@ export class EmptyPoolError extends Error {
 
 /**
  * Creates a new active session. The full question order is shuffled once and
- * persisted; gameplay only walks forward through it.
+ * persisted; gameplay walks forward through it. A skipped question is moved to
+ * the end once (see skipQuestion).
  */
 export function createSession(
   config: SessionConfig,
@@ -124,48 +125,79 @@ export function isSessionComplete(session: GameSession): boolean {
   return session.status === 'completed' || session.currentIndex >= session.questionOrder.length;
 }
 
-function advance(
+function isStale(
   session: GameSession,
-  skip: boolean,
   expectedIndex: number | undefined,
-  now: ClockFn,
-): GameSession {
-  if (session.status !== 'active') return session;
-  // Guards against rapid repeated taps: an action dispatched for a question
-  // that is no longer current is ignored.
-  if (expectedIndex !== undefined && expectedIndex !== session.currentIndex) return session;
-  const currentId = session.questionOrder[session.currentIndex];
-  if (currentId === undefined) return session;
-
-  const currentIndex = session.currentIndex + 1;
-  const completed = currentIndex >= session.questionOrder.length;
-  return {
-    ...session,
-    currentIndex,
-    skippedQuestionIds: skip
-      ? [...session.skippedQuestionIds, currentId]
-      : session.skippedQuestionIds,
-    status: completed ? 'completed' : 'active',
-    updatedAt: now(),
-  };
+  expectedQuestionId: string | undefined,
+): boolean {
+  if (expectedIndex !== undefined && expectedIndex !== session.currentIndex) return true;
+  return (
+    expectedQuestionId !== undefined &&
+    expectedQuestionId !== session.questionOrder[session.currentIndex]
+  );
 }
 
-/** Consumes the current question and advances (or completes the session). */
+/**
+ * Consumes the current question and advances (or completes the session). A
+ * question that was skipped earlier and is talked about now no longer counts
+ * as skipped.
+ */
 export function nextQuestion(
   session: GameSession,
   expectedIndex?: number,
   now: ClockFn = defaultNow,
+  expectedQuestionId?: string,
 ): GameSession {
-  return advance(session, false, expectedIndex, now);
+  if (session.status !== 'active') return session;
+  // Guards against rapid repeated taps: an action dispatched for a question
+  // that is no longer current is ignored.
+  if (isStale(session, expectedIndex, expectedQuestionId)) return session;
+  const currentId = session.questionOrder[session.currentIndex];
+  if (currentId === undefined) return session;
+
+  const currentIndex = session.currentIndex + 1;
+  return {
+    ...session,
+    currentIndex,
+    skippedQuestionIds: session.skippedQuestionIds.filter((id) => id !== currentId),
+    status: currentIndex >= session.questionOrder.length ? 'completed' : 'active',
+    updatedAt: now(),
+  };
 }
 
-/** Consumes and records the current question as skipped, then advances (or completes). */
+/**
+ * Skips the current question. The first skip moves it to the end of the deck
+ * so it comes back once; skipping it again consumes it for good.
+ */
 export function skipQuestion(
   session: GameSession,
   expectedIndex?: number,
   now: ClockFn = defaultNow,
+  expectedQuestionId?: string,
 ): GameSession {
-  return advance(session, true, expectedIndex, now);
+  if (session.status !== 'active') return session;
+  if (isStale(session, expectedIndex, expectedQuestionId)) return session;
+  const currentId = session.questionOrder[session.currentIndex];
+  if (currentId === undefined) return session;
+
+  if (!session.skippedQuestionIds.includes(currentId)) {
+    const questionOrder = session.questionOrder.filter((id) => id !== currentId);
+    questionOrder.push(currentId);
+    return {
+      ...session,
+      questionOrder,
+      skippedQuestionIds: [...session.skippedQuestionIds, currentId],
+      updatedAt: now(),
+    };
+  }
+
+  const currentIndex = session.currentIndex + 1;
+  return {
+    ...session,
+    currentIndex,
+    status: currentIndex >= session.questionOrder.length ? 'completed' : 'active',
+    updatedAt: now(),
+  };
 }
 
 /** Manually terminates an active session. An ended session can never be resumed. */
@@ -177,7 +209,9 @@ export function endSession(session: GameSession, now: ClockFn = defaultNow): Gam
 export function getProgress(session: GameSession): Progress {
   const total = session.questionOrder.length;
   const consumed = Math.min(session.currentIndex, total);
-  const skipped = session.skippedQuestionIds.length;
+  // Skipped questions waiting at the end of the deck are not consumed yet.
+  const consumedIds = new Set(session.questionOrder.slice(0, consumed));
+  const skipped = session.skippedQuestionIds.filter((id) => consumedIds.has(id)).length;
   const active = session.status === 'active' && consumed < total;
   return {
     currentNumber: active ? consumed + 1 : total,

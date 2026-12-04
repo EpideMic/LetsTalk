@@ -12,6 +12,8 @@ export function CategoryScreen() {
   const selected = state.preferences.selectedCategoryIds;
   const total = countEligibleQuestions(catalog, selected);
   const canStart = total > 0;
+  const allIds = catalog.categories.map((c) => c.id);
+  const allSelected = allIds.every((id) => selected.includes(id));
 
   function start() {
     if (!canStart) return;
@@ -30,7 +32,18 @@ export function CategoryScreen() {
         onBack={() => dispatch({ type: 'navigate', screen: 'home' })}
       />
       <main className="screen-body">
-        <p className="lead">{t('categories.subtitle')}</p>
+        <div className="lead-row">
+          <p className="lead">{t('categories.subtitle')}</p>
+          <button
+            type="button"
+            className="button button-ghost button-small"
+            onClick={() =>
+              dispatch({ type: 'setCategories', categoryIds: allSelected ? [] : allIds })
+            }
+          >
+            {allSelected ? t('categories.selectNone') : t('categories.selectAll')}
+          </button>
+        </div>
         <ul className="category-list">
           {catalog.categories.map((category) => {
             const isSelected = selected.includes(category.id);

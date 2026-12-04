@@ -65,14 +65,25 @@ test('full session in one category: skip and next never repeat and end on comple
   await openFresh(page);
   await startWith(page, ['Humor']);
   await expect(heading(page)).toHaveText('Question 1 of 30');
+  // Skip every other new question. A skipped question comes back once at the end; skip it again.
   const seen = new Set<string>();
-  for (let i = 0; i < 30; i++) {
+  const returned = new Set<string>();
+  const done = page.getByRole('heading', { name: 'That’s the whole deck' });
+  while (!(await done.isVisible())) {
     const text = (await question(page).textContent()) ?? '';
-    expect(seen.has(text)).toBe(false);
-    seen.add(text);
-    await page.getByRole('button', { name: i % 2 ? 'Skip' : 'Next question' }).click();
+    let skip: boolean;
+    if (seen.has(text)) {
+      expect(returned.has(text)).toBe(false); // never more than one return
+      returned.add(text);
+      skip = true;
+    } else {
+      skip = seen.size % 2 === 1;
+      seen.add(text);
+    }
+    await page.getByRole('button', { name: skip ? 'Skip' : 'Next question' }).click();
   }
-  await expect(page.getByRole('heading', { name: 'That’s the whole deck' })).toBeVisible();
+  expect(seen.size).toBe(30);
+  expect(returned.size).toBe(15);
   await expect(page.getByTestId('advanced-count')).toHaveText('15');
   await expect(page.getByTestId('skipped-count')).toHaveText('15');
 
@@ -113,7 +124,8 @@ test('refresh restores order and position and offers resume', async ({ page }) =
 
   await page.reload();
   const resume = page.getByRole('button', { name: /Resume game/ });
-  await expect(resume).toContainText('Question 3 of 150');
+  // The skipped question moved to the end, so the position is still 2.
+  await expect(resume).toContainText('Question 2 of 150');
   await resume.click();
   await expect(question(page)).toHaveText(current!);
   const orderAfter = await page.evaluate(

@@ -65,6 +65,17 @@ describe('category selection', () => {
     expect(screen.getByText('120 questions available')).toBeInTheDocument();
   });
 
+  it('toggles all categories off and on with the All / None button', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: 'Start game' }));
+    await user.click(screen.getByRole('button', { name: 'None' }));
+    expect(screen.queryAllByRole('button', { pressed: true })).toHaveLength(0);
+    expect(screen.getByRole('button', { name: /Let’s talk/ })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'All' }));
+    expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(5);
+    expect(screen.getByText('150 questions available')).toBeInTheDocument();
+  });
+
   it('disables start and explains when no category is selected', async () => {
     const { user } = setup();
     await user.click(screen.getByRole('button', { name: 'Start game' }));
@@ -113,7 +124,7 @@ describe('gameplay', () => {
     expect(saved.questionOrder).toHaveLength(150);
   });
 
-  it('advances with next and skip without repeating, and persists after each step', async () => {
+  it('advances with next, moves a skipped question to the end, and persists each step', async () => {
     const { user, store } = setup();
     await startGame(user);
     const seen = [questionText()];
@@ -122,12 +133,14 @@ describe('gameplay', () => {
     await user.click(screen.getByRole('button', { name: 'Skip' }));
     seen.push(questionText());
     expect(new Set(seen).size).toBe(3);
+    // The skipped question is not consumed, so the position stays.
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Question 3 of 150' }),
+      screen.getByRole('heading', { level: 1, name: 'Question 2 of 150' }),
     ).toBeInTheDocument();
     const saved = JSON.parse(store!.getItem(SESSION_KEY)!);
-    expect(saved.currentIndex).toBe(2);
+    expect(saved.currentIndex).toBe(1);
     expect(saved.skippedQuestionIds).toHaveLength(1);
+    expect(saved.questionOrder.at(-1)).toBe(saved.skippedQuestionIds[0]);
   });
 
   it('cancelling the end dialog keeps the game unchanged', async () => {
@@ -211,14 +224,19 @@ describe('completion', () => {
     );
     const { user } = setup({ store });
     await startGame(user);
-    const firstRound: string[] = [];
-    for (let i = 0; i < 30; i++) {
-      firstRound.push(questionText());
-      await user.click(
-        screen.getByRole('button', { name: i % 3 === 0 ? 'Skip' : 'Next question' }),
-      );
+    // Skip every third new question; skipped questions come back once and are skipped again.
+    const firstRound = new Set<string>();
+    let steps = 0;
+    while (!screen.queryByRole('heading', { name: 'That’s the whole deck' })) {
+      const text = questionText();
+      const isReturn = firstRound.has(text);
+      const skip = isReturn || firstRound.size % 3 === 0;
+      firstRound.add(text);
+      await user.click(screen.getByRole('button', { name: skip ? 'Skip' : 'Next question' }));
+      steps++;
     }
-    expect(new Set(firstRound).size).toBe(30);
+    expect(firstRound.size).toBe(30);
+    expect(steps).toBe(40);
     expect(screen.getByRole('heading', { name: 'That’s the whole deck' })).toBeInTheDocument();
     expect(screen.getByTestId('advanced-count')).toHaveTextContent('20');
     expect(screen.getByTestId('skipped-count')).toHaveTextContent('10');

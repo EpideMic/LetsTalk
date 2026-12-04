@@ -142,12 +142,25 @@ describe('createSession', () => {
 });
 
 describe('transitions', () => {
-  it('shows every question at most once while traversing the deck (AC2)', () => {
+  it('shows every question, and a skipped one only once more at the end (AC2)', () => {
+    let session = start(['a', 'b']);
+    const seen: string[] = [];
+    // Always skip: every question is shown, comes back once, and is then dropped.
+    while (session.status === 'active') {
+      seen.push(getCurrentQuestion(session, catalog)!.id);
+      session = skipQuestion(session);
+    }
+    expect(seen).toHaveLength(10);
+    expect(seen.slice(5)).toEqual(seen.slice(0, 5));
+    expect(new Set(seen).size).toBe(5);
+  });
+
+  it('never repeats a question that was talked about', () => {
     let session = start(['a', 'b']);
     const seen: string[] = [];
     while (session.status === 'active') {
       seen.push(getCurrentQuestion(session, catalog)!.id);
-      session = seen.length % 2 ? nextQuestion(session) : skipQuestion(session);
+      session = nextQuestion(session);
     }
     expect(seen).toHaveLength(5);
     expect(new Set(seen).size).toBe(5);
@@ -160,12 +173,32 @@ describe('transitions', () => {
     expect(session.status).toBe('active');
   });
 
-  it('skip consumes, records and advances (AC4)', () => {
+  it('skip moves the question to the end of the deck and shows the next one (AC4)', () => {
     const s0 = start(['a']);
     const s1 = skipQuestion(s0, undefined, fixedNow);
-    expect(s1.currentIndex).toBe(1);
-    expect(s1.skippedQuestionIds).toEqual([s0.questionOrder[0]]);
-    expect(getProgress(s1).skipped).toBe(1);
+    const skippedId = s0.questionOrder[0];
+    expect(s1.currentIndex).toBe(0);
+    expect(s1.questionOrder).toEqual([...s0.questionOrder.slice(1), skippedId]);
+    expect(s1.skippedQuestionIds).toEqual([skippedId]);
+    expect(getCurrentQuestion(s1, catalog)?.id).toBe(s0.questionOrder[1]);
+    // Not consumed yet, so it doesn't count as skipped.
+    expect(getProgress(s1).skipped).toBe(0);
+  });
+
+  it('drops a question that is skipped a second time', () => {
+    const s = play(start(['a']), ['skip', 'skip', 'skip']);
+    // All three moved to the end once; the first one is current again.
+    expect(s.currentIndex).toBe(0);
+    const dropped = skipQuestion(s, undefined, fixedNow);
+    expect(dropped.currentIndex).toBe(1);
+    expect(getProgress(dropped)).toMatchObject({ consumed: 1, skipped: 1, advanced: 0 });
+  });
+
+  it('counts a returned question as talked about when Next is used', () => {
+    const s = play(start(['a']), ['skip', 'next', 'next', 'next']);
+    expect(s.status).toBe('completed');
+    expect(s.skippedQuestionIds).toEqual([]);
+    expect(getProgress(s)).toMatchObject({ consumed: 3, skipped: 0, advanced: 3 });
   });
 
   it('completes after the last question with next (AC6)', () => {
@@ -176,8 +209,11 @@ describe('transitions', () => {
     expect(getCurrentQuestion(done, catalog)).toBeNull();
   });
 
-  it('completes when the last question is skipped', () => {
-    const done = play(start(['a']), ['next', 'next', 'skip']);
+  it('completes when the last question is skipped twice', () => {
+    const last = play(start(['a']), ['next', 'next', 'skip']);
+    // A single remaining question that is skipped comes straight back.
+    expect(last.status).toBe('active');
+    const done = skipQuestion(last, undefined, fixedNow);
     expect(done.status).toBe('completed');
     expect(getProgress(done)).toMatchObject({ consumed: 3, skipped: 1, advanced: 2 });
   });
@@ -207,6 +243,15 @@ describe('transitions', () => {
     expect(nextQuestion(s1, 1, fixedNow).currentIndex).toBe(2);
   });
 
+  it('guards a stale tap after a skip by the expected question id', () => {
+    const s0 = start(['a']);
+    const first = s0.questionOrder[0]!;
+    const s1 = skipQuestion(s0, 0, fixedNow, first);
+    // Same index, different question: a second tap meant for the first question is ignored.
+    expect(skipQuestion(s1, 0, fixedNow, first)).toBe(s1);
+    expect(nextQuestion(s1, 0, fixedNow, first)).toBe(s1);
+  });
+
   it('does not mutate the input session', () => {
     const s0 = start(['a']);
     const snapshot = structuredClone(s0);
@@ -232,19 +277,19 @@ describe('termination', () => {
 
 describe('progress', () => {
   it('reports number, total, consumed, skipped and advanced', () => {
-    const s = play(start(['a', 'b']), ['next', 'skip']);
+    const s = play(start(['a', 'b']), ['next', 'skip', 'next']);
     expect(getProgress(s)).toEqual({
       currentNumber: 3,
       total: 5,
       consumed: 2,
-      skipped: 1,
-      advanced: 1,
+      skipped: 0,
+      advanced: 2,
       fraction: 0.4,
     });
   });
 
   it('reports a completed session with index equal to length', () => {
-    const done = play(start(['b']), ['skip', 'skip']);
+    const done = play(start(['b']), ['skip', 'skip', 'skip', 'skip']);
     expect(getProgress(done)).toMatchObject({
       currentNumber: 2,
       consumed: 2,

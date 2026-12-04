@@ -15,19 +15,19 @@ export function HomeScreen({ focusHeading }: { focusHeading: boolean }) {
       <header className="home-toolbar">
         <button
           type="button"
-          className="icon-button"
-          aria-label={t('home.howToPlay')}
+          className="icon-button icon-button-labelled"
           onClick={() => dispatch({ type: 'openPanel', screen: 'instructions' })}
         >
           <Icon name="help" />
+          <span>{t('home.howToPlayShort')}</span>
         </button>
         <button
           type="button"
-          className="icon-button"
-          aria-label={t('home.settings')}
+          className="icon-button icon-button-labelled"
           onClick={() => dispatch({ type: 'openPanel', screen: 'settings' })}
         >
           <Icon name="settings" />
+          <span>{t('home.settings')}</span>
         </button>
       </header>
 

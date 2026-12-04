@@ -1,7 +1,7 @@
 {
   "name": "lets-talk",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "lets talk — a conversation card game PWA for people sharing one device.",
   "license": "MIT",
   "type": "module",

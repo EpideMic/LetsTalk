@@ -43,9 +43,10 @@ export type AppAction =
   | { type: 'setLanguage'; language: Language }
   | { type: 'setTheme'; theme: ThemePreference }
   | { type: 'toggleCategory'; categoryId: string }
+  | { type: 'setCategories'; categoryIds: string[] }
   | { type: 'startSession'; session: GameSession }
-  | { type: 'next'; expectedIndex: number; now?: string }
-  | { type: 'skip'; expectedIndex: number; now?: string }
+  | { type: 'next'; expectedIndex: number; expectedQuestionId?: string; now?: string }
+  | { type: 'skip'; expectedIndex: number; expectedQuestionId?: string; now?: string }
   | { type: 'end'; now?: string }
   | { type: 'addNotice'; notice: NoticeKey }
   | { type: 'dismissNotice'; notice: NoticeKey };
@@ -95,6 +96,11 @@ function reduce(state: AppState, action: AppAction): AppState {
         : [...current, action.categoryId];
       return { ...state, preferences: { ...state.preferences, selectedCategoryIds } };
     }
+    case 'setCategories':
+      return {
+        ...state,
+        preferences: { ...state.preferences, selectedCategoryIds: [...action.categoryIds] },
+      };
     case 'startSession':
       return {
         ...state,
@@ -109,7 +115,12 @@ function reduce(state: AppState, action: AppAction): AppState {
     case 'skip': {
       if (!state.session) return state;
       const step = action.type === 'next' ? nextQuestion : skipQuestion;
-      const session = step(state.session, action.expectedIndex, clock(action.now));
+      const session = step(
+        state.session,
+        action.expectedIndex,
+        clock(action.now),
+        action.expectedQuestionId,
+      );
       if (session === state.session) return state;
       return {
         ...state,
