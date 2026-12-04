@@ -47,10 +47,10 @@ describe('appReducer', () => {
   it('advances and completes, then shows the completion screen', () => {
     let state = appReducer(baseState(), { type: 'startSession', session: newSession() });
     state = appReducer(state, { type: 'next', expectedIndex: 0 });
-    // A skip moves the question to the end; the index stays.
-    state = appReducer(state, { type: 'skip', expectedIndex: 1 });
-    expect(state.session?.currentIndex).toBe(1);
+    state = appReducer(state, { type: 'previous', expectedIndex: 1 });
+    expect(state.session?.currentIndex).toBe(0);
     expect(state.screen).toBe('game');
+    state = appReducer(state, { type: 'next', expectedIndex: 0 });
     state = appReducer(state, { type: 'next', expectedIndex: 1 });
     state = appReducer(state, { type: 'next', expectedIndex: 2 });
     expect(state.screen).toBe('completion');

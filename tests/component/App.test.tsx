@@ -124,23 +124,26 @@ describe('gameplay', () => {
     expect(saved.questionOrder).toHaveLength(150);
   });
 
-  it('advances with next, moves a skipped question to the end, and persists each step', async () => {
+  it('advances with next, goes back with back, and persists each step', async () => {
     const { user, store } = setup();
     await startGame(user);
-    const seen = [questionText()];
+    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
+    const first = questionText();
     await user.click(screen.getByRole('button', { name: 'Next question' }));
-    seen.push(questionText());
-    await user.click(screen.getByRole('button', { name: 'Skip' }));
-    seen.push(questionText());
-    expect(new Set(seen).size).toBe(3);
-    // The skipped question is not consumed, so the position stays.
+    const second = questionText();
+    expect(second).not.toBe(first);
     expect(
       screen.getByRole('heading', { level: 1, name: 'Question 2 of 150' }),
     ).toBeInTheDocument();
-    const saved = JSON.parse(store!.getItem(SESSION_KEY)!);
-    expect(saved.currentIndex).toBe(1);
-    expect(saved.skippedQuestionIds).toHaveLength(1);
-    expect(saved.questionOrder.at(-1)).toBe(saved.skippedQuestionIds[0]);
+    expect(JSON.parse(store!.getItem(SESSION_KEY)!).currentIndex).toBe(1);
+
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(questionText()).toBe(first);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Question 1 of 150' }),
+    ).toBeInTheDocument();
+    expect(JSON.parse(store!.getItem(SESSION_KEY)!).currentIndex).toBe(0);
+    expect(screen.queryByRole('button', { name: 'Skip' })).not.toBeInTheDocument();
   });
 
   it('cancelling the end dialog keeps the game unchanged', async () => {
@@ -224,22 +227,15 @@ describe('completion', () => {
     );
     const { user } = setup({ store });
     await startGame(user);
-    // Skip every third new question; skipped questions come back once and are skipped again.
     const firstRound = new Set<string>();
-    let steps = 0;
-    while (!screen.queryByRole('heading', { name: 'That’s the whole deck' })) {
-      const text = questionText();
-      const isReturn = firstRound.has(text);
-      const skip = isReturn || firstRound.size % 3 === 0;
-      firstRound.add(text);
-      await user.click(screen.getByRole('button', { name: skip ? 'Skip' : 'Next question' }));
-      steps++;
+    for (let i = 0; i < 30; i++) {
+      firstRound.add(questionText());
+      await user.click(screen.getByRole('button', { name: 'Next question' }));
     }
     expect(firstRound.size).toBe(30);
-    expect(steps).toBe(40);
     expect(screen.getByRole('heading', { name: 'That’s the whole deck' })).toBeInTheDocument();
-    expect(screen.getByTestId('advanced-count')).toHaveTextContent('20');
-    expect(screen.getByTestId('skipped-count')).toHaveTextContent('10');
+    expect(screen.getByTestId('advanced-count')).toHaveTextContent('30');
+    expect(screen.queryByTestId('skipped-count')).not.toBeInTheDocument();
     const firstId = JSON.parse(store.getItem(SESSION_KEY)!).id;
 
     await user.click(screen.getByRole('button', { name: 'Play again' }));

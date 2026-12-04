@@ -23,10 +23,6 @@ export function CompletionScreen() {
               <dt>{t('complete.advanced')}</dt>
               <dd data-testid="advanced-count">{progress.advanced}</dd>
             </div>
-            <div className="stat">
-              <dt>{t('complete.skipped')}</dt>
-              <dd data-testid="skipped-count">{progress.skipped}</dd>
-            </div>
           </dl>
         )}
       </main>

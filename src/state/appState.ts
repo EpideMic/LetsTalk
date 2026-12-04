@@ -3,7 +3,7 @@ import {
   isResumable,
   nextQuestion,
   reconcileSession,
-  skipQuestion,
+  previousQuestion,
 } from '../domain/gameEngine';
 import {
   PREFERENCES_SCHEMA_VERSION,
@@ -46,7 +46,7 @@ export type AppAction =
   | { type: 'setCategories'; categoryIds: string[] }
   | { type: 'startSession'; session: GameSession }
   | { type: 'next'; expectedIndex: number; expectedQuestionId?: string; now?: string }
-  | { type: 'skip'; expectedIndex: number; expectedQuestionId?: string; now?: string }
+  | { type: 'previous'; expectedIndex: number; expectedQuestionId?: string; now?: string }
   | { type: 'end'; now?: string }
   | { type: 'addNotice'; notice: NoticeKey }
   | { type: 'dismissNotice'; notice: NoticeKey };
@@ -112,9 +112,9 @@ function reduce(state: AppState, action: AppAction): AppState {
         },
       };
     case 'next':
-    case 'skip': {
+    case 'previous': {
       if (!state.session) return state;
-      const step = action.type === 'next' ? nextQuestion : skipQuestion;
+      const step = action.type === 'next' ? nextQuestion : previousQuestion;
       const session = step(
         state.session,
         action.expectedIndex,

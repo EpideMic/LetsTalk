@@ -77,8 +77,7 @@ export class EmptyPoolError extends Error {
 
 /**
  * Creates a new active session. The full question order is shuffled once and
- * persisted; gameplay walks forward through it. A skipped question is moved to
- * the end once (see skipQuestion).
+ * persisted; gameplay walks through it with Next and Back.
  */
 export function createSession(
   config: SessionConfig,
@@ -137,11 +136,7 @@ function isStale(
   );
 }
 
-/**
- * Consumes the current question and advances (or completes the session). A
- * question that was skipped earlier and is talked about now no longer counts
- * as skipped.
- */
+/** Consumes the current question and advances (or completes the session). */
 export function nextQuestion(
   session: GameSession,
   expectedIndex?: number,
@@ -166,38 +161,18 @@ export function nextQuestion(
 }
 
 /**
- * Skips the current question. The first skip moves it to the end of the deck
- * so it comes back once; skipping it again consumes it for good.
+ * Goes back to the previous question so it can be shown again. The first
+ * question has no predecessor, so this is a no-op there.
  */
-export function skipQuestion(
+export function previousQuestion(
   session: GameSession,
   expectedIndex?: number,
   now: ClockFn = defaultNow,
   expectedQuestionId?: string,
 ): GameSession {
-  if (session.status !== 'active') return session;
+  if (session.status !== 'active' || session.currentIndex === 0) return session;
   if (isStale(session, expectedIndex, expectedQuestionId)) return session;
-  const currentId = session.questionOrder[session.currentIndex];
-  if (currentId === undefined) return session;
-
-  if (!session.skippedQuestionIds.includes(currentId)) {
-    const questionOrder = session.questionOrder.filter((id) => id !== currentId);
-    questionOrder.push(currentId);
-    return {
-      ...session,
-      questionOrder,
-      skippedQuestionIds: [...session.skippedQuestionIds, currentId],
-      updatedAt: now(),
-    };
-  }
-
-  const currentIndex = session.currentIndex + 1;
-  return {
-    ...session,
-    currentIndex,
-    status: currentIndex >= session.questionOrder.length ? 'completed' : 'active',
-    updatedAt: now(),
-  };
+  return { ...session, currentIndex: session.currentIndex - 1, updatedAt: now() };
 }
 
 /** Manually terminates an active session. An ended session can never be resumed. */
@@ -209,7 +184,8 @@ export function endSession(session: GameSession, now: ClockFn = defaultNow): Gam
 export function getProgress(session: GameSession): Progress {
   const total = session.questionOrder.length;
   const consumed = Math.min(session.currentIndex, total);
-  // Skipped questions waiting at the end of the deck are not consumed yet.
+  // `skippedQuestionIds` only exists in games saved by versions before 0.3,
+  // which had a Skip button; new games never fill it.
   const consumedIds = new Set(session.questionOrder.slice(0, consumed));
   const skipped = session.skippedQuestionIds.filter((id) => consumedIds.has(id)).length;
   const active = session.status === 'active' && consumed < total;

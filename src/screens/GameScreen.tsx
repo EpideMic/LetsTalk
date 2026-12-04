@@ -13,8 +13,8 @@ export function GameScreen() {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const session = state.session;
   // Ignore the 2nd+ click of a multi-click (event.detail counts clicks at the same spot). This
-  // stops a double tap on "Let's talk", "Resume" or "Next" from skipping an unseen question.
-  const act = (event: MouseEvent, type: 'next' | 'skip') => {
+  // stops a double tap on "Let's talk", "Resume" or "Next" from passing an unseen question.
+  const act = (event: MouseEvent, type: 'next' | 'previous') => {
     if (event.detail > 1 || !session) return;
     dispatch({
       type,
@@ -107,15 +107,15 @@ export function GameScreen() {
       <div className="action-bar action-bar-row">
         <button
           type="button"
-          className="button button-ghost"
-          onClick={(event) => act(event, 'skip')}
+          className="button button-secondary"
+          disabled={session.currentIndex === 0}
+          onClick={(event) => act(event, 'previous')}
         >
-          {t('game.skip')}
+          {t('game.previous')}
         </button>
         <button
           type="button"
           className="button button-primary button-grow"
-          disabled={!question}
           onClick={(event) => act(event, 'next')}
         >
           {t('game.next')}
