@@ -1,5 +1,5 @@
 {
-  "app.name": "lets talk",
+  "app.name": "Let’s Talk",
   "app.tagline": "Good conversations start with a question.",
   "common.back": "Back",
   "home.start": "Start game",
@@ -73,7 +73,7 @@
   "notice.invalidPreferences": "Your saved settings could not be read and were reset to defaults.",
   "notice.catalogUpdated": "The question deck was updated. Your game continues without the questions that were removed.",
   "notice.sessionDiscarded": "The question deck was updated and your saved game could no longer be continued.",
-  "update.available": "A new version of lets talk is ready.",
+  "update.available": "A new version of Let’s Talk is ready.",
   "update.reload": "Update now",
   "update.later": "Later"
 }

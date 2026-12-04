@@ -34,8 +34,8 @@ export default defineConfig({
       includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         id: base,
-        name: 'lets talk',
-        short_name: 'lets talk',
+        name: 'Let’s Talk',
+        short_name: 'Let’s Talk',
         description: 'Good conversations start with a question.',
         lang: 'en',
         start_url: base,

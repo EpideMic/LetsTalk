@@ -52,7 +52,7 @@ async function startWith(page: Page, categories: string[] | 'all') {
 
 test('home screen offers start, instructions and settings', async ({ page }) => {
   await openFresh(page);
-  await expect(page.getByRole('heading', { name: 'lets talk' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Let’s Talk' })).toBeVisible();
   await expect(page.getByText('Good conversations start with a question.')).toBeVisible();
   await page.getByRole('button', { name: 'How to play' }).click();
   await expect(heading(page)).toHaveText('How to play');

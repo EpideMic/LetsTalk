@@ -1,5 +1,5 @@
 {
-  "app.name": "lets talk",
+  "app.name": "Let’s Talk",
   "app.tagline": "Gute Gespräche beginnen mit einer Frage.",
   "common.back": "Zurück",
   "home.start": "Spiel starten",
@@ -73,7 +73,7 @@
   "notice.invalidPreferences": "Eure gespeicherten Einstellungen konnten nicht gelesen werden und wurden zurückgesetzt.",
   "notice.catalogUpdated": "Der Fragenstapel wurde aktualisiert. Euer Spiel geht ohne die entfernten Fragen weiter.",
   "notice.sessionDiscarded": "Der Fragenstapel wurde aktualisiert und euer gespeichertes Spiel konnte nicht fortgesetzt werden.",
-  "update.available": "Eine neue Version von lets talk ist bereit.",
+  "update.available": "Eine neue Version von Let’s Talk ist bereit.",
   "update.reload": "Jetzt aktualisieren",
   "update.later": "Später"
 }

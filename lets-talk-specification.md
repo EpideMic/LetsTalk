@@ -1,4 +1,4 @@
-# lets talk — Product and Technical Specification
+# Let’s Talk — Product and Technical Specification
 
 Version 1.0 | Mobile-first PWA | MVP
 
@@ -102,7 +102,7 @@ State machine: no session -> active -> completed (last consumed) or ended (confi
 Versioned keys `lets-talk:session` and `lets-talk:preferences`. Save after each transition or preference change. Validate on startup. Restore exact order and current question. Handle invalid or incompatible data with user notice, never silently restart. Storage unavailable: continue in memory and warn. No answer storage or device sync. On catalog updates preserve valid session order; gracefully bypass missing IDs and reconcile progress, or discard with notice if unsafe. Browser language on first launch, fallback English; persist manual choice. Translate all UI and questions, set document lang, no hardcoded user-facing strings. Language changes retain current ID and progress.
 
 ## PWA
-Manifest name/short name lets talk, standalone display, theme/background colors, required icons including maskable. Cache app shell, question catalog and translations. Play offline after successful initial cache. Version caches; avoid interrupting active conversations with updates; activate on explicit acceptance or reopening. Installation depends on platform/browser support.
+Manifest name/short name Let’s Talk, standalone display, theme/background colors, required icons including maskable. Cache app shell, question catalog and translations. Play offline after successful initial cache. Version caches; avoid interrupting active conversations with updates; activate on explicit acceptance or reopening. Installation depends on platform/browser support.
 
 ## Non-functional requirements
 Fast mobile loading, instant local question transitions, optimized assets, no unnecessary background processing. WCAG 2.2 AA target: semantic HTML, keyboard support, visible focus, screen reader announcements, contrast, accessible dialogs, text scaling, reduced motion. Privacy: no accounts, analytics, tracking, answer recording or unnecessary permissions. HTTPS, no frontend secrets, render content as plain text, dependency vulnerability checks. Support current Chrome, Firefox, Safari, Edge, Android Chrome and iOS Safari. Handle missing content and prevent accidental double advancement.

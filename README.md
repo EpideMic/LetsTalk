@@ -1,8 +1,8 @@
-# lets talk
+# Let’s Talk
 
 > Good conversations start with a question.
 
-**lets talk** is a digital conversation card game for two or more people who are physically together and share one device. It shows one question at a time from five categories. Players answer out loud, and answers are never collected. There are no accounts, scores, winners, timers or mandatory turns.
+**Let’s Talk** is a digital conversation card game for two or more people who are physically together and share one device. It shows one question at a time from five categories. Players answer out loud, and answers are never collected. There are no accounts, scores, winners, timers or mandatory turns.
 
 It is a client-only, installable, offline-capable Progressive Web App (React + TypeScript + Vite).
 

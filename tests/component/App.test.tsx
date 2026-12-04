@@ -41,7 +41,7 @@ async function startGame(user: ReturnType<typeof userEvent.setup>) {
 describe('home', () => {
   it('shows brand, tagline and start without registration', () => {
     setup();
-    expect(screen.getByRole('heading', { level: 1, name: 'lets talk' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Let’s Talk' })).toBeInTheDocument();
     expect(screen.getByText('Good conversations start with a question.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start game' })).toBeEnabled();
     expect(screen.queryByRole('button', { name: /Resume game/ })).not.toBeInTheDocument();
