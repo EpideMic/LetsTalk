@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { LANGUAGES, THEMES } from '../domain/models';
+import { LANGUAGES, TEXT_SIZES, THEMES } from '../domain/models';
 import { useApp } from '../state/AppContext';
 
 declare const __APP_VERSION__: string;
@@ -9,7 +9,8 @@ export function SettingsScreen() {
   const { state, dispatch, t } = useApp();
   const languageName = useId();
   const themeName = useId();
-  const { language, theme } = state.preferences;
+  const textSizeName = useId();
+  const { language, theme, textSize } = state.preferences;
 
   return (
     <div className="screen">
@@ -51,6 +52,24 @@ export function SettingsScreen() {
                   onChange={() => dispatch({ type: 'setTheme', theme: value })}
                 />
                 <span>{t(`settings.theme.${value}`)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="field">
+          <legend>{t('settings.textSize')}</legend>
+          <div className="segmented">
+            {TEXT_SIZES.map((value) => (
+              <label key={value} className="segment">
+                <input
+                  type="radio"
+                  name={textSizeName}
+                  value={value}
+                  checked={textSize === value}
+                  onChange={() => dispatch({ type: 'setTextSize', textSize: value })}
+                />
+                <span>{t(`settings.textSize.${value}`)}</span>
               </label>
             ))}
           </div>

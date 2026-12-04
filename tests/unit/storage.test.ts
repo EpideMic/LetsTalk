@@ -49,6 +49,7 @@ describe('parsePreferences', () => {
     theme: 'dark',
     selectedCategoryIds: ['a'],
     sessionLength: 30,
+    textSize: 'large',
   };
 
   it('accepts valid preferences', () => {
@@ -75,6 +76,7 @@ describe('AppStorage', () => {
       theme: 'light',
       selectedCategoryIds: ['a'],
       sessionLength: 30,
+      textSize: 'normal',
     });
     expect(store.getItem(SESSION_KEY)).not.toBeNull();
     expect(store.getItem(PREFERENCES_KEY)).not.toBeNull();

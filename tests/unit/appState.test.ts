@@ -29,6 +29,7 @@ function baseState(session: GameSession | null = null): AppState {
       theme: 'system',
       selectedCategoryIds: ['a', 'b'],
       sessionLength: 'all',
+      textSize: 'normal',
     },
     session,
     seenQuestionIds: [],
@@ -121,6 +122,7 @@ describe('loadInitialState', () => {
       theme: 'system',
       selectedCategoryIds: ['a', 'b', 'c'],
       sessionLength: 15,
+      textSize: 'normal',
     });
     expect(state.session).toBeNull();
     expect(state.notices).toEqual([]);

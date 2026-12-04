@@ -227,6 +227,17 @@ describe('gameplay', () => {
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 
+  it('scales the text with the text size setting and remembers it', async () => {
+    const { user, store } = setup();
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.getByRole('radio', { name: 'Normal' })).toBeChecked();
+    await user.click(screen.getByRole('radio', { name: 'Extra large' }));
+    expect(document.documentElement.style.fontSize).toBe('130%');
+    expect(JSON.parse(store!.getItem(PREFERENCES_KEY)!).textSize).toBe('xlarge');
+    await user.click(screen.getByRole('radio', { name: 'Normal' }));
+    expect(document.documentElement.style.fontSize).toBe('100%');
+  });
+
   it('closes settings with Escape', async () => {
     const { user } = setup();
     await user.click(screen.getByRole('button', { name: 'Settings' }));

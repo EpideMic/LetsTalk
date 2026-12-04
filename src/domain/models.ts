@@ -9,6 +9,15 @@ export type Language = (typeof LANGUAGES)[number];
 export const THEMES = ['system', 'light', 'dark'] as const;
 export type ThemePreference = (typeof THEMES)[number];
 
+/** In-app text size, applied as the root font size. */
+export const TEXT_SIZES = ['normal', 'large', 'xlarge'] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
+export const TEXT_SIZE_SCALE: Record<TextSize, string> = {
+  normal: '100%',
+  large: '115%',
+  xlarge: '130%',
+};
+
 export type LocalizedText = Record<Language, string>;
 
 /**
@@ -63,6 +72,7 @@ export interface UserPreferences {
   theme: ThemePreference;
   selectedCategoryIds: string[];
   sessionLength: SessionLength;
+  textSize: TextSize;
 }
 
 export interface SessionConfig {

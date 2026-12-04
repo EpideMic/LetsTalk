@@ -12,6 +12,7 @@ import {
   PREFERENCES_SCHEMA_VERSION,
   type Catalog,
   type SessionLength,
+  type TextSize,
   type GameSession,
   type Language,
   type ThemePreference,
@@ -51,6 +52,7 @@ export type AppAction =
   | { type: 'toggleCategory'; categoryId: string }
   | { type: 'setCategories'; categoryIds: string[] }
   | { type: 'setSessionLength'; length: SessionLength }
+  | { type: 'setTextSize'; textSize: TextSize }
   | { type: 'startSession'; session: GameSession }
   | { type: 'next'; expectedIndex: number; expectedQuestionId?: string; now?: string }
   | { type: 'previous'; expectedIndex: number; expectedQuestionId?: string; now?: string }
@@ -108,6 +110,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         ...state,
         preferences: { ...state.preferences, selectedCategoryIds: [...action.categoryIds] },
       };
+    case 'setTextSize':
+      return { ...state, preferences: { ...state.preferences, textSize: action.textSize } };
     case 'setSessionLength':
       return { ...state, preferences: { ...state.preferences, sessionLength: action.length } };
     case 'startSession':
@@ -168,6 +172,7 @@ export function defaultPreferences(
     theme: 'system',
     selectedCategoryIds: catalog.categories.map((c) => c.id),
     sessionLength: DEFAULT_SESSION_LENGTH,
+    textSize: 'normal',
   };
 }
 

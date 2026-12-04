@@ -4,6 +4,7 @@ import {
   HISTORY_SCHEMA_VERSION,
   PREFERENCES_SCHEMA_VERSION,
   SESSION_LENGTHS,
+  TEXT_SIZES,
   SESSION_SCHEMA_VERSION,
   SESSION_STATUSES,
   THEMES,
@@ -14,6 +15,7 @@ import {
   type UserPreferences,
   type QuestionHistory,
   type SessionLength,
+  type TextSize,
 } from './models';
 
 type UnknownRecord = Record<string, unknown>;
@@ -175,7 +177,7 @@ export function parseSession(value: unknown): GameSession | null {
 /** Parses and validates stored preferences. Returns null if the data is not valid. */
 export function parsePreferences(value: unknown): UserPreferences | null {
   if (!isRecord(value)) return null;
-  const { schemaVersion, language, theme, selectedCategoryIds, sessionLength } = value;
+  const { schemaVersion, language, theme, selectedCategoryIds, sessionLength, textSize } = value;
   if (schemaVersion !== PREFERENCES_SCHEMA_VERSION) return null;
   if (!isLanguage(language) || !isTheme(theme) || !isStringArray(selectedCategoryIds)) return null;
   return {
@@ -185,7 +187,12 @@ export function parsePreferences(value: unknown): UserPreferences | null {
     selectedCategoryIds: Array.from(new Set(selectedCategoryIds)),
     // Added in 0.3: older preferences don't have it, so fall back to the default.
     sessionLength: isSessionLength(sessionLength) ? sessionLength : DEFAULT_SESSION_LENGTH,
+    textSize: isTextSize(textSize) ? textSize : 'normal',
   };
+}
+
+export function isTextSize(value: unknown): value is TextSize {
+  return (TEXT_SIZES as readonly unknown[]).includes(value);
 }
 
 export function isSessionLength(value: unknown): value is SessionLength {

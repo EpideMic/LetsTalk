@@ -1,5 +1,10 @@
 import { useEffect } from 'react';
-import type { Language, ThemePreference } from '../domain/models';
+import {
+  TEXT_SIZE_SCALE,
+  type Language,
+  type TextSize,
+  type ThemePreference,
+} from '../domain/models';
 
 const THEME_COLORS = { light: '#F7F5F0', dark: '#151A18' } as const;
 
@@ -9,8 +14,21 @@ function prefersDark(): boolean {
     : false;
 }
 
-/** Applies language and theme to the document (lang attribute, data-theme, theme-color meta). */
-export function useDocumentSettings(language: Language, theme: ThemePreference, title: string) {
+/**
+ * Applies language, theme and text size to the document (lang attribute,
+ * data-theme, theme-color meta, root font size).
+ */
+export function useDocumentSettings(
+  language: Language,
+  theme: ThemePreference,
+  title: string,
+  textSize: TextSize = 'normal',
+) {
+  useEffect(() => {
+    // All sizes are in rem, so scaling the root scales the whole app.
+    document.documentElement.style.fontSize = TEXT_SIZE_SCALE[textSize];
+  }, [textSize]);
+
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = title;

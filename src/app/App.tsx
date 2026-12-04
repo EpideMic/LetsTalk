@@ -11,7 +11,12 @@ import { useDocumentSettings } from './useDocumentSettings';
 
 export function App({ updatePrompt }: { updatePrompt?: ReactNode }) {
   const { state, t } = useApp();
-  useDocumentSettings(state.preferences.language, state.preferences.theme, t('app.name'));
+  useDocumentSettings(
+    state.preferences.language,
+    state.preferences.theme,
+    t('app.name'),
+    state.preferences.textSize,
+  );
 
   // Don't steal focus on first load; move it to the heading after navigation.
   const focusHome = state.hasNavigated;
