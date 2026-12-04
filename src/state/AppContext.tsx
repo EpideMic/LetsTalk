@@ -15,6 +15,7 @@ import {
   type Category,
   type Language,
   type RandomFn,
+  type SessionLength,
 } from '../domain/models';
 import { translate, translatePlural, type MessageKey, type Params, type PluralKey } from '../i18n';
 import type { AppStorage } from '../infrastructure/storage';
@@ -30,7 +31,7 @@ export interface AppContextValue {
   t: (key: MessageKey, params?: Params) => string;
   tp: (key: PluralKey, count: number, params?: Params) => string;
   /** Creates a freshly shuffled session for the given categories and opens it. */
-  startNewSession: (categoryIds: readonly string[]) => void;
+  startNewSession: (categoryIds: readonly string[], length?: SessionLength) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -101,12 +102,12 @@ export function AppProvider({
   );
 
   const startNewSession = useCallback(
-    (categoryIds: readonly string[]) => {
+    (categoryIds: readonly string[], length?: SessionLength) => {
       try {
         const session = createSession(
           {
             selectedCategoryIds: [...categoryIds],
-            length: state.preferences.sessionLength,
+            length: length ?? state.preferences.sessionLength,
             seenQuestionIds: state.seenQuestionIds,
           },
           catalog,

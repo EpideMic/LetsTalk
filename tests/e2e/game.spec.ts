@@ -65,10 +65,10 @@ test('full session in one category: next never repeats, back shows the previous 
 }) => {
   await openFresh(page);
   await startWith(page, ['Humor']);
-  await expect(heading(page)).toHaveText('Question 1 of 30');
+  await expect(heading(page)).toHaveText('Question 1 of 60');
   await expect(page.getByRole('button', { name: 'Skip' })).toHaveCount(0);
   const seen: string[] = [];
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 60; i++) {
     const text = (await question(page).textContent()) ?? '';
     expect(seen).not.toContain(text);
     seen.push(text);
@@ -82,11 +82,11 @@ test('full session in one category: next never repeats, back shows the previous 
     await page.getByRole('button', { name: 'Next question' }).click();
   }
   await expect(page.getByRole('heading', { name: 'That’s the whole deck' })).toBeVisible();
-  await expect(page.getByTestId('advanced-count')).toHaveText('30');
+  await expect(page.getByTestId('advanced-count')).toHaveText('60');
 
   const before = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), SESSION_KEY);
   await page.getByRole('button', { name: 'Play again' }).click();
-  await expect(heading(page)).toHaveText('Question 1 of 30');
+  await expect(heading(page)).toHaveText('Question 1 of 60');
   // AC7: a restart is a new session with a new shuffle.
   const after = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), SESSION_KEY);
   expect(after.id).not.toBe(before.id);
@@ -96,16 +96,16 @@ test('full session in one category: next never repeats, back shows the previous 
 test('multiple categories update the available count', async ({ page }) => {
   await openFresh(page);
   await page.getByRole('button', { name: 'Start game' }).click();
-  await expect(page.getByText('150 questions available')).toBeVisible();
+  await expect(page.getByText('300 questions available')).toBeVisible();
   await page.getByRole('button', { name: /Discussion/ }).click();
   await page.getByRole('button', { name: /What If/ }).click();
-  await expect(page.getByText('90 questions available')).toBeVisible();
+  await expect(page.getByText('180 questions available')).toBeVisible();
   await deselectAll(page);
   await expect(page.getByRole('button', { name: /Let’s talk/ })).toBeDisabled();
   await page.getByRole('button', { name: /Personal/ }).click();
   await page.getByRole('button', { name: /Getting to Know You/ }).click();
   await page.getByRole('button', { name: /Let’s talk/ }).click();
-  await expect(heading(page)).toHaveText('Question 1 of 60');
+  await expect(heading(page)).toHaveText('Question 1 of 120');
 });
 
 test('refresh restores order and position and offers resume', async ({ page }) => {
@@ -121,7 +121,7 @@ test('refresh restores order and position and offers resume', async ({ page }) =
 
   await page.reload();
   const resume = page.getByRole('button', { name: /Resume game/ });
-  await expect(resume).toContainText('Question 3 of 150');
+  await expect(resume).toContainText('Question 3 of 300');
   await resume.click();
   await expect(question(page)).toHaveText(current!);
   const orderAfter = await page.evaluate(
@@ -138,7 +138,7 @@ test('ending a game asks for confirmation and prevents resumption', async ({ pag
   const dialog = page.getByRole('alertdialog');
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Continue playing' }).click();
-  await expect(heading(page)).toHaveText('Question 1 of 150');
+  await expect(heading(page)).toHaveText('Question 1 of 300');
 
   await page.getByRole('button', { name: 'End game' }).click();
   await dialog.getByRole('button', { name: 'End game' }).click();
@@ -148,7 +148,7 @@ test('ending a game asks for confirmation and prevents resumption', async ({ pag
 
   // Restart creates a new session.
   await startWith(page, 'all');
-  await expect(heading(page)).toHaveText('Question 1 of 150');
+  await expect(heading(page)).toHaveText('Question 1 of 300');
 });
 
 test('changing language during play keeps the current question and progress', async ({ page }) => {
@@ -162,7 +162,7 @@ test('changing language during play keeps the current question and progress', as
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('radio', { name: 'Deutsch' }).check();
   await page.getByRole('button', { name: 'Zurück' }).click();
-  await expect(heading(page)).toHaveText('Frage 2 von 150');
+  await expect(heading(page)).toHaveText('Frage 2 von 300');
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   const idAfter = await page.evaluate((key) => {
     const s = JSON.parse(localStorage.getItem(key)!);
@@ -188,7 +188,7 @@ test('invalid stored data shows a notice instead of silently restarting', async 
   await page.getByRole('button', { name: 'Dismiss' }).click();
   await expect(page.getByText(/saved game could not be restored/)).toHaveCount(0);
   await startWith(page, 'all');
-  await expect(heading(page)).toHaveText('Question 1 of 150');
+  await expect(heading(page)).toHaveText('Question 1 of 300');
 });
 
 test('rapid repeated taps never skip an unseen question', async ({ page }) => {
@@ -196,9 +196,9 @@ test('rapid repeated taps never skip an unseen question', async ({ page }) => {
   await page.getByRole('button', { name: 'Start game' }).click();
   // A double tap on "Let's talk" must not also press "Next question", which appears in its place.
   await page.getByRole('button', { name: /Let’s talk/ }).dblclick();
-  await expect(heading(page)).toHaveText('Question 1 of 150');
+  await expect(heading(page)).toHaveText('Question 1 of 300');
   await page.getByRole('button', { name: 'Next question' }).dblclick();
-  await expect(heading(page)).toHaveText('Question 2 of 150');
+  await expect(heading(page)).toHaveText('Question 2 of 300');
   const index = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key)!).currentIndex,
     SESSION_KEY,
@@ -228,14 +228,14 @@ test('the whole flow works with the keyboard only', async ({ page, isMobile }) =
     await page.keyboard.press('Tab');
   }
   await page.keyboard.press('Enter');
-  await expect(heading(page)).toHaveText('Question 1 of 150');
+  await expect(heading(page)).toHaveText('Question 1 of 300');
 
   const next = page.getByRole('button', { name: 'Next question' });
   for (let i = 0; i < 8 && !(await next.evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await page.keyboard.press('Enter');
-  await expect(heading(page)).toHaveText('Question 2 of 150');
+  await expect(heading(page)).toHaveText('Question 2 of 300');
 
   // Open the end dialog via keyboard; focus starts on the safe action and Escape cancels.
   await page.getByRole('button', { name: 'End game' }).focus();
@@ -262,7 +262,7 @@ test('layout reflows at 320px with 200% text in German', async ({ page }) => {
   await page.getByRole('button', { name: 'Spiel starten' }).click();
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   await page.getByRole('button', { name: /Los geht’s/ }).click();
-  await expect(heading(page)).toHaveText('Frage 1 von 150');
+  await expect(heading(page)).toHaveText('Frage 1 von 300');
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   await expect(page.getByRole('button', { name: 'Einstellungen' })).toBeInViewport();
 });

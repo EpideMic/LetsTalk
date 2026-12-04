@@ -11,8 +11,11 @@ export type ThemePreference = (typeof THEMES)[number];
 
 export type LocalizedText = Record<Language, string>;
 
-/** How many questions a new game has; 'all' uses every eligible question. */
-export const SESSION_LENGTHS = [15, 30, 'all'] as const;
+/**
+ * How many questions a new game has. 'all' uses every eligible question once;
+ * 'endless' shows no total and starts a fresh deck whenever one runs out.
+ */
+export const SESSION_LENGTHS = [15, 30, 'all', 'endless'] as const;
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 export const DEFAULT_SESSION_LENGTH: SessionLength = 15;
 
@@ -48,6 +51,8 @@ export interface GameSession {
   currentIndex: number;
   skippedQuestionIds: string[];
   status: SessionStatus;
+  /** Endless game: no total is shown and a new deck follows the last question. */
+  endless?: boolean;
   createdAt: string;
   updatedAt: string;
 }

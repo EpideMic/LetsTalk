@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.2",
+  "catalogVersion": "2026.12.3",
   "questions": [
     {
       "id": "gtky-001",
@@ -268,6 +268,276 @@
       "text": {
         "en": "What does your ideal place to work or study look like?",
         "de": "Wie sieht dein idealer Ort zum Arbeiten oder Lernen aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-031",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What small thing are you a little picky about?",
+        "de": "Bei welcher Kleinigkeit bist du ein bisschen pingelig?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-032",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which name would you pick for yourself if you could choose again?",
+        "de": "Welchen Namen würdest du dir aussuchen, wenn du noch einmal wählen dürftest?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-033",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What did you do last weekend that you really enjoyed?",
+        "de": "Was hast du am letzten Wochenende gemacht, das dir richtig Spaß gemacht hat?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-034",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which dish do you most like cooking for other people?",
+        "de": "Welches Gericht kochst du am liebsten für andere?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-035",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What would you love to learn this year?",
+        "de": "Was möchtest du dieses Jahr unbedingt lernen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-036",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Where did you grow up, and what did you love about it?",
+        "de": "Wo bist du aufgewachsen, und was mochtest du dort besonders?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-037",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which animal would you happily have around every day?",
+        "de": "Welches Tier hättest du gern jeden Tag um dich?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-038",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What makes you completely lose track of time?",
+        "de": "Wobei vergisst du völlig die Zeit?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-039",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which sound do you find calming?",
+        "de": "Welches Geräusch beruhigt dich?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-040",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What is your favorite thing to do on a rainy day?",
+        "de": "Was machst du am liebsten an einem Regentag?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-041",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What does your ideal breakfast look like?",
+        "de": "Wie sieht dein ideales Frühstück aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-042",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which board game or card game do you never say no to?",
+        "de": "Bei welchem Brett- oder Kartenspiel bist du immer dabei?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-043",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What do you collect, or what did you use to collect?",
+        "de": "Was sammelst du, oder was hast du früher gesammelt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-044",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which of your habits would surprise the people here?",
+        "de": "Welche deiner Gewohnheiten würde die Leute hier überraschen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-045",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What are you looking forward to this month?",
+        "de": "Worauf freust du dich diesen Monat?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-046",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which thing you made yourself are you proud of?",
+        "de": "Auf welches selbst gemachte Ding bist du stolz?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-047",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What do you think everyone at this table has in common?",
+        "de": "Was, glaubt ihr, haben alle hier am Tisch gemeinsam?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-048",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "How did each of you first meet the person sitting next to you?",
+        "de": "Wie habt ihr jeweils die Person neben euch kennengelernt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-049",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which place would this group enjoy visiting together?",
+        "de": "Welchen Ort würdet ihr als Gruppe gern zusammen besuchen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-050",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What should everyone here try at least once?",
+        "de": "Was sollten alle hier mindestens einmal ausprobieren?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-051",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What did you first notice about someone here?",
+        "de": "Was ist dir an jemandem hier als Erstes aufgefallen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-052",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What would this group cook if you made dinner together tonight?",
+        "de": "Was würdet ihr kochen, wenn ihr heute Abend gemeinsam am Herd stündet?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-053",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which word or phrase do you say all the time?",
+        "de": "Welches Wort oder welchen Spruch sagst du ständig?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-054",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which day of the past year was the best one for you?",
+        "de": "Welcher Tag im letzten Jahr war für dich der schönste?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-055",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What is your favorite way to get around a city?",
+        "de": "Wie bewegst du dich am liebsten durch eine Stadt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-056",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Which shop or market could you browse for hours?",
+        "de": "In welchem Laden oder auf welchem Markt könntest du stundenlang stöbern?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-057",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Early bird or night owl, and when is your best hour of the day?",
+        "de": "Frühaufsteher oder Nachteule, und wann ist deine beste Stunde des Tages?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-058",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Mountains or sea, and what draws you there?",
+        "de": "Berge oder Meer, und was zieht dich dorthin?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-059",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "Who in your life makes you laugh the most?",
+        "de": "Wer in deinem Leben bringt dich am meisten zum Lachen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "gtky-060",
+      "categoryId": "getting-to-know-you",
+      "text": {
+        "en": "What was the last thing that made you really curious?",
+        "de": "Was hat dich zuletzt so richtig neugierig gemacht?"
       },
       "enabled": true
     },
@@ -542,6 +812,276 @@
       "enabled": true
     },
     {
+      "id": "pers-031",
+      "categoryId": "personal",
+      "text": {
+        "en": "What have you become better at over the years?",
+        "de": "Worin bist du mit den Jahren besser geworden?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-032",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which piece of advice did you ignore at first but follow later?",
+        "de": "Welchen Rat hast du erst ignoriert und später doch beherzigt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-033",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which small daily ritual keeps you grounded?",
+        "de": "Welches kleine tägliche Ritual gibt dir Halt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-034",
+      "categoryId": "personal",
+      "text": {
+        "en": "Who taught you something important without realizing it?",
+        "de": "Wer hat dir etwas Wichtiges beigebracht, ohne es zu ahnen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-035",
+      "categoryId": "personal",
+      "text": {
+        "en": "What are you proud of that hardly anyone noticed?",
+        "de": "Worauf bist du stolz, obwohl es kaum jemand bemerkt hat?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-036",
+      "categoryId": "personal",
+      "text": {
+        "en": "What does a good day look like for you these days?",
+        "de": "Wie sieht für dich zurzeit ein guter Tag aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-037",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which goal are you quietly working toward?",
+        "de": "Auf welches Ziel arbeitest du gerade still und leise hin?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-038",
+      "categoryId": "personal",
+      "text": {
+        "en": "What gives you energy even though it tires other people out?",
+        "de": "Was gibt dir Energie, obwohl es andere erschöpft?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-039",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which object in your home has the best story behind it?",
+        "de": "Welcher Gegenstand bei dir zu Hause hat die beste Geschichte?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-040",
+      "categoryId": "personal",
+      "text": {
+        "en": "What do you appreciate about each other that rarely gets said?",
+        "de": "Was schätzt ihr aneinander, das selten ausgesprochen wird?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-041",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which shared memory with the people here makes you smile?",
+        "de": "Welche gemeinsame Erinnerung mit den Leuten hier bringt dich zum Lächeln?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-042",
+      "categoryId": "personal",
+      "text": {
+        "en": "What have you learned from someone at this table?",
+        "de": "Was hast du von jemandem hier am Tisch gelernt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-043",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which moment you spent together would you love to repeat?",
+        "de": "Welchen gemeinsamen Moment würdet ihr gern noch einmal erleben?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-044",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which quality of someone here would you like to borrow for a day?",
+        "de": "Welche Eigenschaft von jemandem hier würdest du dir gern einen Tag ausleihen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-045",
+      "categoryId": "personal",
+      "text": {
+        "en": "What would you like to experience together in the coming year?",
+        "de": "Was möchtet ihr im kommenden Jahr unbedingt gemeinsam erleben?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-046",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which little gesture from someone close to you makes you feel at home?",
+        "de": "Welche kleine Geste eines nahestehenden Menschen gibt dir ein Gefühl von Zuhause?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-047",
+      "categoryId": "personal",
+      "text": {
+        "en": "How do you like to be cheered up when things go wrong?",
+        "de": "Wie möchtest du aufgemuntert werden, wenn etwas schiefläuft?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-048",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which of your dreams has changed shape over the years?",
+        "de": "Welcher deiner Träume hat sich über die Jahre verändert?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-049",
+      "categoryId": "personal",
+      "text": {
+        "en": "What does a perfect evening with your favorite people look like?",
+        "de": "Wie sieht ein perfekter Abend mit deinen Lieblingsmenschen aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-050",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which talent of yours would you like to use more often?",
+        "de": "Welches deiner Talente würdest du gern öfter einsetzen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-051",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which recent experience are you still thinking about?",
+        "de": "Über welches Erlebnis der letzten Zeit denkst du immer noch nach?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-052",
+      "categoryId": "personal",
+      "text": {
+        "en": "What from your childhood would you like to keep in your life today?",
+        "de": "Was aus deiner Kindheit möchtest du dir heute noch bewahren?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-053",
+      "categoryId": "personal",
+      "text": {
+        "en": "What helps you when you have to make a difficult choice?",
+        "de": "Was hilft dir, wenn du eine schwierige Wahl treffen musst?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-054",
+      "categoryId": "personal",
+      "text": {
+        "en": "Big party or quiet evening, how would you like to spend your next birthday?",
+        "de": "Große Feier oder ruhiger Abend: Wie willst du deinen nächsten Geburtstag verbringen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-055",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which new experience are you glad you said yes to?",
+        "de": "Bei welchem neuen Erlebnis bist du froh, dass du Ja gesagt hast?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-056",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which word describes your year so far, and why?",
+        "de": "Welches Wort beschreibt dein bisheriges Jahr, und warum?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-057",
+      "categoryId": "personal",
+      "text": {
+        "en": "What comes easily to you that others find hard?",
+        "de": "Was fällt dir leicht, obwohl es anderen schwerfällt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-058",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which inside joke with someone close to you still makes you laugh?",
+        "de": "Über welchen Insider-Witz mit einem engen Menschen lachst du immer wieder?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-059",
+      "categoryId": "personal",
+      "text": {
+        "en": "Which promise to yourself have you managed to keep?",
+        "de": "Welches Versprechen an dich selbst hast du gehalten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pers-060",
+      "categoryId": "personal",
+      "text": {
+        "en": "When did someone believe in you before you believed in yourself?",
+        "de": "Wann hat jemand an dich geglaubt, bevor du es selbst getan hast?"
+      },
+      "enabled": true
+    },
+    {
       "id": "wif-001",
       "categoryId": "what-if",
       "text": {
@@ -808,6 +1348,276 @@
       "text": {
         "en": "If a museum displayed one object from your life, what would it be?",
         "de": "Wenn ein Museum einen Gegenstand aus deinem Leben ausstellen würde, welcher wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-031",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could live in another era for a month, which would you choose?",
+        "de": "Wenn du einen Monat in einer anderen Epoche leben könntest, welche wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-032",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If your favorite animal could send you messages, what would it write?",
+        "de": "Wenn dein Lieblingstier dir Nachrichten schreiben könnte, was stünde drin?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-033",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If this group started a band, what would it be called?",
+        "de": "Wenn ihr zusammen eine Band gründen würdet, wie hieße sie?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-034",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If this group were stranded on an island, who would take on which job?",
+        "de": "Ihr strandet zusammen auf einer Insel: Wer von euch übernimmt welche Aufgabe?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-035",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you all opened a café together, what would make it special?",
+        "de": "Wenn ihr zusammen ein Café eröffnen würdet, was würde es besonders machen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-036",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If this group had a motto, what would it be?",
+        "de": "Wenn ihr als Gruppe ein Motto hättet, wie würde es lauten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-037",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you swapped daily lives with someone here for a day, what would surprise you?",
+        "de": "Wenn du einen Tag mit jemandem hier tauschen würdest, was würde dich überraschen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-038",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you planned a perfect day for this group, what would be on the schedule?",
+        "de": "Wenn du für diese Runde einen perfekten Tag planst, was steht auf dem Programm?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-039",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could add one room to your home, what would it be for?",
+        "de": "Wenn du deinem Zuhause einen Raum hinzufügen könntest, wofür wäre er?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-040",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you were world-class at one sport for a day, which would you choose?",
+        "de": "Wenn du einen Tag lang Weltklasse in einer Sportart wärst, welche würdest du wählen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-041",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could safely visit any place in the solar system, where would you go?",
+        "de": "Wenn du gefahrlos jeden Ort im Sonnensystem besuchen könntest, wohin ginge es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-042",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If your town got a new statue, who or what should it show?",
+        "de": "Wenn deine Stadt ein neues Denkmal bekäme, wen oder was sollte es zeigen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-043",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could meet a relative from 100 years ago, what would you want to know?",
+        "de": "Wenn du jemanden aus deiner Familie von vor 100 Jahren träfst, was würdest du fragen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-044",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could change the color of the sky, which color would you choose?",
+        "de": "Wenn du die Farbe des Himmels ändern könntest, welche würdest du wählen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-045",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could keep only five things from your home, which would they be?",
+        "de": "Wenn du nur fünf Dinge aus deinem Zuhause behalten dürftest, welche wären es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-046",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you wrote a book, what would its first sentence be?",
+        "de": "Wenn du ein Buch schreiben würdest, wie würde der erste Satz lauten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-047",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you were invisible for an hour, where would you go?",
+        "de": "Wenn du eine Stunde lang unsichtbar wärst, wohin würdest du gehen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-048",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could have any view from your window, what would it be?",
+        "de": "Wenn du jede beliebige Aussicht aus deinem Fenster haben könntest, welche wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-049",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you found a door in your home you had never seen before, what should be behind it?",
+        "de": "Wenn du bei dir zu Hause eine unbekannte Tür entdeckst, was sollte dahinter sein?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-050",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could only eat food of one color for a week, which color would you pick?",
+        "de": "Wenn du eine Woche lang nur Essen einer Farbe essen dürftest, welche wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-051",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could invent a new sport, what would the rules be?",
+        "de": "Wenn du eine neue Sportart erfinden könntest, welche Regeln hätte sie?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-052",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could be any age for a single day, which age would you choose?",
+        "de": "Wenn du einen Tag lang ein beliebiges Alter haben könntest, welches wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-053",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you packed a time capsule to be opened in 20 years, what would go in it?",
+        "de": "Wenn du eine Zeitkapsel für in 20 Jahren packst, was legst du hinein?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-054",
+      "categoryId": "what-if",
+      "text": {
+        "en": "Flying or teleporting: which would you choose, and where would you go first?",
+        "de": "Fliegen oder Teleportieren: Was wählst du, und wohin geht es zuerst?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-055",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could try out any job for a week, which one would it be?",
+        "de": "Wenn du eine Woche lang einen beliebigen Beruf ausprobieren könntest, welcher wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-056",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could bring back one thing from your childhood, what would it be?",
+        "de": "Wenn du eine Sache aus deiner Kindheit zurückholen könntest, welche wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-057",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you had a door that could take you anywhere once a week, where would you go?",
+        "de": "Wenn du eine Tür hättest, die einmal pro Woche überallhin führt, wohin ginge es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-058",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you ran the cafeteria at school or work for a week, what would be on the menu?",
+        "de": "Wenn du eine Woche lang die Kantine leiten würdest, was stünde auf dem Speiseplan?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-059",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could make one invention from a film real, which would you choose?",
+        "de": "Wenn du eine Erfindung aus einem Film wahr machen könntest, welche wäre es?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "wif-060",
+      "categoryId": "what-if",
+      "text": {
+        "en": "If you could rename the days of the week, what would you call them?",
+        "de": "Wenn du die Wochentage umbenennen dürftest, wie würden sie heißen?"
       },
       "enabled": true
     },
@@ -1082,6 +1892,276 @@
       "enabled": true
     },
     {
+      "id": "disc-031",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What makes a conversation really good?",
+        "de": "Was macht ein Gespräch richtig gut?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-032",
+      "categoryId": "discussion",
+      "text": {
+        "en": "How can you tell that someone is really listening?",
+        "de": "Woran merkt man, dass jemand wirklich zuhört?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-033",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What do younger and older people often misunderstand about each other?",
+        "de": "Was verstehen Jüngere und Ältere oft falsch aneinander?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-034",
+      "categoryId": "discussion",
+      "text": {
+        "en": "When does a habit turn into a tradition?",
+        "de": "Wann wird aus einer Gewohnheit eine Tradition?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-035",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What makes a good neighbor?",
+        "de": "Was macht eine gute Nachbarschaft aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-036",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Why do some songs stay popular for decades?",
+        "de": "Warum bleiben manche Lieder jahrzehntelang beliebt?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-037",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What can we learn from people we disagree with?",
+        "de": "Was können wir von Menschen lernen, mit denen wir nicht einer Meinung sind?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-038",
+      "categoryId": "discussion",
+      "text": {
+        "en": "How much of our free time should we plan?",
+        "de": "Wie viel unserer Freizeit sollten wir verplanen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-039",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Why does one person find a joke hilarious while another doesn't?",
+        "de": "Warum findet die eine Person einen Witz zum Brüllen und die andere nicht?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-040",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which invention of the last 100 years changed daily life the most?",
+        "de": "Welche Erfindung der letzten 100 Jahre hat den Alltag am meisten verändert?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-041",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What makes this group work, and what does each person bring to it?",
+        "de": "Was macht eure Runde aus, und was bringt jede Person mit?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-042",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which rule would make evenings like this one even better?",
+        "de": "Welche Regel würde Abende wie diesen noch schöner machen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-043",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which topic could this group talk about for hours?",
+        "de": "Über welches Thema könntet ihr als Runde stundenlang reden?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-044",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What helps a group of very different people get along well?",
+        "de": "Was hilft einer Gruppe sehr unterschiedlicher Menschen, gut miteinander auszukommen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-045",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What could everyone here agree on, and where would you disagree?",
+        "de": "Worauf könntet ihr euch hier alle einigen, und wo wärt ihr uneins?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-046",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which tradition should this group start?",
+        "de": "Welche Tradition sollte eure Runde einführen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-047",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What keeps a long friendship or relationship alive over the years?",
+        "de": "Was hält eine lange Freundschaft oder Beziehung über die Jahre lebendig?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-048",
+      "categoryId": "discussion",
+      "text": {
+        "en": "How do two people keep growing without growing apart?",
+        "de": "Wie entwickeln sich zwei Menschen weiter, ohne sich auseinanderzuleben?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-049",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What does it mean to really know someone?",
+        "de": "Was heißt es, einen Menschen wirklich zu kennen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-050",
+      "categoryId": "discussion",
+      "text": {
+        "en": "When does good advice turn into interfering?",
+        "de": "Wann wird aus einem guten Rat Einmischung?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-051",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Why do we enjoy being scared by films and stories?",
+        "de": "Warum lassen wir uns von Filmen und Geschichten so gern gruseln?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-052",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What should a good teacher never forget?",
+        "de": "Was sollte eine gute Lehrkraft nie vergessen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-053",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What should stay handmade, even if machines can do it better?",
+        "de": "Was sollte von Hand gemacht bleiben, auch wenn Maschinen es besser können?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-054",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which is more fun, planning a trip or taking it, and why?",
+        "de": "Was macht mehr Spaß, eine Reise zu planen oder sie zu erleben, und warum?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-055",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which tells you more about a person, how they win or how they lose?",
+        "de": "Was verrät mehr über einen Menschen, wie er gewinnt oder wie er verliert?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-056",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What makes an apology sound sincere?",
+        "de": "Was lässt eine Entschuldigung ehrlich klingen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-057",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Why do some places stay in our memory forever?",
+        "de": "Warum bleiben uns manche Orte für immer in Erinnerung?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-058",
+      "categoryId": "discussion",
+      "text": {
+        "en": "What makes a good compromise?",
+        "de": "Was macht einen guten Kompromiss aus?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-059",
+      "categoryId": "discussion",
+      "text": {
+        "en": "How can a small act of kindness change someone's whole day?",
+        "de": "Wie kann eine kleine Freundlichkeit jemandem den ganzen Tag verändern?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "disc-060",
+      "categoryId": "discussion",
+      "text": {
+        "en": "Which skill will matter more in 20 years than it does today?",
+        "de": "Welche Fähigkeit wird in 20 Jahren wichtiger sein als heute?"
+      },
+      "enabled": true
+    },
+    {
       "id": "hum-001",
       "categoryId": "humor",
       "text": {
@@ -1348,6 +2428,276 @@
       "text": {
         "en": "How would you survive the first day of a zombie apocalypse?",
         "de": "Wie würdest du den ersten Tag einer Zombie-Apokalypse überstehen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-031",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which completely ordinary situation makes you weirdly nervous?",
+        "de": "Welche völlig normale Situation macht dich seltsam nervös?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-032",
+      "categoryId": "humor",
+      "text": {
+        "en": "What would your catchphrase be as a cartoon character?",
+        "de": "Was wäre dein Spruch, wenn du eine Zeichentrickfigur wärst?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-033",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which animal would make the worst roommate, and why?",
+        "de": "Welches Tier wäre der schlimmste Mitbewohner, und warum?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-034",
+      "categoryId": "humor",
+      "text": {
+        "en": "Who here would last the longest without their phone?",
+        "de": "Wer von euch würde am längsten ohne Handy durchhalten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-035",
+      "categoryId": "humor",
+      "text": {
+        "en": "Who here would be the first to get lost in a new city?",
+        "de": "Wer von euch würde sich in einer fremden Stadt als Erstes verlaufen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-036",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which group from a film or series is this group most like?",
+        "de": "Welcher Clique aus einem Film oder einer Serie ähnelt ihr am meisten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-037",
+      "categoryId": "humor",
+      "text": {
+        "en": "If this group were a pizza, which topping would each person be?",
+        "de": "Wenn ihr eine Pizza wärt, welcher Belag wäre jede Person?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-038",
+      "categoryId": "humor",
+      "text": {
+        "en": "Who here would win a staring contest, and who would laugh first?",
+        "de": "Wer von euch gewinnt ein Anstarr-Duell, und wer lacht zuerst?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-039",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which ridiculous award would each person here win?",
+        "de": "Welchen albernen Preis würde jede Person hier gewinnen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-040",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the strangest thing you have ever found in a pocket?",
+        "de": "Was ist das Seltsamste, was du je in einer Hosentasche gefunden hast?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-041",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which sound effect should play every time you walk into a room?",
+        "de": "Welches Geräusch sollte ertönen, wenn du einen Raum betrittst?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-042",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which fictional world would you be hopeless at living in?",
+        "de": "In welcher fiktiven Welt würdest du dich furchtbar schlecht schlagen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-043",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the most ridiculous thing you have done to avoid running into someone?",
+        "de": "Was ist das Absurdeste, was du getan hast, um jemandem auszuweichen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-044",
+      "categoryId": "humor",
+      "text": {
+        "en": "What would you name a goldfish, and what would its personality be like?",
+        "de": "Wie würdest du einen Goldfisch nennen, und was für ein Typ wäre er?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-045",
+      "categoryId": "humor",
+      "text": {
+        "en": "What would be the worst possible name for a restaurant?",
+        "de": "Was wäre der schlechteste Name für ein Restaurant?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-046",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which gesture or facial expression do you use way too often?",
+        "de": "Welche Geste oder welchen Gesichtsausdruck setzt du viel zu oft ein?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-047",
+      "categoryId": "humor",
+      "text": {
+        "en": "What would be the most boring superpower?",
+        "de": "Was wäre die langweiligste Superkraft?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-048",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the most dramatic way you could announce that dinner is ready?",
+        "de": "Wie könntest du möglichst dramatisch verkünden, dass das Essen fertig ist?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-049",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which would be funnier, a talking cat or a singing dog, and why?",
+        "de": "Was wäre lustiger, eine sprechende Katze oder ein singender Hund, und warum?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-050",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which ridiculous slogan would you use to advertise your hometown?",
+        "de": "Mit welchem albernen Slogan würdest du für deinen Heimatort werben?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-051",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which item in your bag or pockets right now has the funniest story?",
+        "de": "Welcher Gegenstand in deiner Tasche hat gerade die lustigste Geschichte?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-052",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the most confusing instruction you have ever been given?",
+        "de": "Was ist die verwirrendste Anweisung, die du je bekommen hast?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-053",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which film would turn out completely different if you played the lead?",
+        "de": "Welcher Film würde völlig anders ausgehen, wenn du die Hauptrolle spieltest?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-054",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the funniest thing a child has ever said to you?",
+        "de": "Was ist das Lustigste, was dir je ein Kind gesagt hat?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-055",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which everyday object do you suspect is secretly plotting against you?",
+        "de": "Welcher Alltagsgegenstand hat sich deiner Meinung nach gegen dich verschworen?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-056",
+      "categoryId": "humor",
+      "text": {
+        "en": "What would your own cooking show be called?",
+        "de": "Wie hieße deine eigene Kochsendung?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-057",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which song would be the worst choice for a first dance at a wedding?",
+        "de": "Welcher Song wäre die schlechteste Wahl für den Hochzeitstanz?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-058",
+      "categoryId": "humor",
+      "text": {
+        "en": "What is the strangest compliment you have ever received?",
+        "de": "Was ist das seltsamste Kompliment, das du je bekommen hast?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-059",
+      "categoryId": "humor",
+      "text": {
+        "en": "Which animal would be the funniest in a job interview?",
+        "de": "Welches Tier wäre im Vorstellungsgespräch am lustigsten?"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hum-060",
+      "categoryId": "humor",
+      "text": {
+        "en": "How would a nature documentary narrator describe you at breakfast?",
+        "de": "Wie würde dich ein Tierfilm-Sprecher beim Frühstück beschreiben?"
       },
       "enabled": true
     }

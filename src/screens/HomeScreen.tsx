@@ -49,7 +49,12 @@ export function HomeScreen({ focusHeading }: { focusHeading: boolean }) {
             >
               <span>{t('home.resume')}</span>
               <span className="button-subtext">
-                {t('home.resumeHint', { current: progress.currentNumber, total: progress.total })}
+                {resumable.endless
+                  ? t('game.progressEndless', { current: progress.currentNumber })
+                  : t('home.resumeHint', {
+                      current: progress.currentNumber,
+                      total: progress.total,
+                    })}
               </span>
             </button>
             <button

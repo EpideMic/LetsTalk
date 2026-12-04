@@ -9,7 +9,7 @@ import { useApp } from '../state/AppContext';
 const LONG_QUESTION = 90;
 
 export function GameScreen() {
-  const { state, dispatch, catalog, categoriesById, language, t } = useApp();
+  const { state, dispatch, catalog, categoriesById, language, t, startNewSession } = useApp();
   const [confirmEnd, setConfirmEnd] = useState(false);
   const session = state.session;
   // Ignore the 2nd+ click of a multi-click (event.detail counts clicks at the same spot). This
@@ -21,11 +21,19 @@ export function GameScreen() {
       expectedIndex: session.currentIndex,
       expectedQuestionId: session.questionOrder[session.currentIndex],
     });
+    // Endless game: the last question of the deck is followed by a fresh deck.
+    const isLast = session.currentIndex === session.questionOrder.length - 1;
+    if (type === 'next' && session.endless && isLast) {
+      startNewSession(session.selectedCategoryIds, 'endless');
+    }
   };
   if (!isResumable(session)) return null;
 
   const question = getCurrentQuestion(session, catalog);
   const progress = getProgress(session);
+  const progressText = session.endless
+    ? t('game.progressEndless', { current: progress.currentNumber })
+    : t('game.progress', { current: progress.currentNumber, total: progress.total });
   const category = question ? categoriesById.get(question.categoryId) : undefined;
 
   return (
@@ -33,7 +41,7 @@ export function GameScreen() {
       {/* Header and progress stay in view while a long question scrolls. */}
       <div className="game-top">
         <ScreenHeader
-          title={t('game.progress', { current: progress.currentNumber, total: progress.total })}
+          title={progressText}
           leading={
             <button
               type="button"
@@ -54,23 +62,22 @@ export function GameScreen() {
             </button>
           }
         />
-        <div
-          className="progress"
-          role="progressbar"
-          aria-label={t('game.progressLabel')}
-          aria-valuemin={0}
-          aria-valuemax={progress.total}
-          aria-valuenow={progress.currentNumber}
-          aria-valuetext={t('game.progress', {
-            current: progress.currentNumber,
-            total: progress.total,
-          })}
-        >
+        {!session.endless && (
           <div
-            className="progress-fill"
-            style={{ width: `${(progress.currentNumber / progress.total) * 100}%` }}
-          />
-        </div>
+            className="progress"
+            role="progressbar"
+            aria-label={t('game.progressLabel')}
+            aria-valuemin={0}
+            aria-valuemax={progress.total}
+            aria-valuenow={progress.currentNumber}
+            aria-valuetext={progressText}
+          >
+            <div
+              className="progress-fill"
+              style={{ width: `${(progress.currentNumber / progress.total) * 100}%` }}
+            />
+          </div>
+        )}
       </div>
 
       <main className="game-body">
@@ -81,9 +88,7 @@ export function GameScreen() {
             data-accent={category?.color}
           >
             {/* Announce progress together with the new question (the heading is outside the live region). */}
-            <p className="visually-hidden">
-              {t('game.progress', { current: progress.currentNumber, total: progress.total })}
-            </p>
+            <p className="visually-hidden">{progressText}</p>
             {category && (
               <p className="question-category">
                 <span className="visually-hidden">{t('game.categoryLabel')}: </span>

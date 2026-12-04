@@ -160,6 +160,17 @@ describe('game length and unseen-first', () => {
     expect(make('all').questionOrder).toHaveLength(20);
   });
 
+  it('marks endless games and uses every question', () => {
+    const endless = createSession(
+      { selectedCategoryIds: ['a'], length: 'endless' },
+      big,
+      seededRandom(5),
+    );
+    expect(endless.endless).toBe(true);
+    expect(endless.questionOrder).toHaveLength(20);
+    expect(make('all').endless).toBeUndefined();
+  });
+
   it('prefers questions that were not seen before', () => {
     const seen = Array.from({ length: 10 }, (_, i) => `x${i}`);
     const order = make(15, seen).questionOrder;

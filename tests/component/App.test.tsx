@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { App } from '../../src/app/App';
 import { catalog } from '../../src/data/catalog';
+import { createSession } from '../../src/domain/gameEngine';
 import {
   AppStorage,
   MemoryStore,
@@ -59,11 +60,11 @@ describe('category selection', () => {
     await user.click(screen.getByRole('button', { name: 'Start game' }));
     const cards = screen.getAllByRole('button', { pressed: true });
     expect(cards).toHaveLength(5);
-    expect(screen.getByText('150 questions available')).toBeInTheDocument();
+    expect(screen.getByText('300 questions available')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Humor/ }));
     expect(screen.getByRole('button', { name: /Humor/ })).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText('120 questions available')).toBeInTheDocument();
+    expect(screen.getByText('240 questions available')).toBeInTheDocument();
   });
 
   it('toggles all categories off and on with the All / None button', async () => {
@@ -74,7 +75,7 @@ describe('category selection', () => {
     expect(screen.getByRole('button', { name: /Let’s talk/ })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'All' }));
     expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(5);
-    expect(screen.getByText('150 questions available')).toBeInTheDocument();
+    expect(screen.getByText('300 questions available')).toBeInTheDocument();
   });
 
   it('lets players choose the game length, 15 by default', async () => {
@@ -133,7 +134,7 @@ describe('category selection', () => {
     const { user } = setup({ store });
     await user.click(screen.getByRole('button', { name: 'Start game' }));
     expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(1);
-    expect(screen.getByText('30 questions available')).toBeInTheDocument();
+    expect(screen.getByText('60 questions available')).toBeInTheDocument();
   });
 });
 
@@ -251,21 +252,51 @@ describe('completion', () => {
     const { user } = setup({ store });
     await startGame(user);
     const firstRound = new Set<string>();
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 60; i++) {
       firstRound.add(questionText());
       await user.click(screen.getByRole('button', { name: 'Next question' }));
     }
-    expect(firstRound.size).toBe(30);
+    expect(firstRound.size).toBe(60);
     expect(screen.getByRole('heading', { name: 'That’s the whole deck' })).toBeInTheDocument();
-    expect(screen.getByTestId('advanced-count')).toHaveTextContent('30');
+    expect(screen.getByTestId('advanced-count')).toHaveTextContent('60');
     expect(screen.queryByTestId('skipped-count')).not.toBeInTheDocument();
     const firstId = JSON.parse(store.getItem(SESSION_KEY)!).id;
 
     await user.click(screen.getByRole('button', { name: 'Play again' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 30' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 60' })).toBeInTheDocument();
     const second = JSON.parse(store.getItem(SESSION_KEY)!);
     expect(second.id).not.toBe(firstId);
     expect(second.status).toBe('active');
+  });
+});
+
+describe('endless game', () => {
+  it('shows no total and no progress bar', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: 'Start game' }));
+    await user.click(screen.getByRole('radio', { name: 'Endless' }));
+    await user.click(screen.getByRole('button', { name: /Let’s talk/ }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1' })).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
+  it('starts a fresh deck after the last question instead of ending', async () => {
+    const store = new MemoryStore();
+    const session = createSession(
+      { selectedCategoryIds: ['humor'], length: 'endless' },
+      catalog,
+      seededRandom(2),
+    );
+    const last = { ...session, currentIndex: session.questionOrder.length - 1 };
+    store.setItem(SESSION_KEY, JSON.stringify(last));
+    const { user } = setup({ store });
+    await user.click(screen.getByRole('button', { name: /Resume game/ }));
+    await user.click(screen.getByRole('button', { name: 'Next question' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Question 1' })).toBeInTheDocument();
+    const next = JSON.parse(store.getItem(SESSION_KEY)!);
+    expect(next.id).not.toBe(session.id);
+    expect(next.endless).toBe(true);
+    expect(next.status).toBe('active');
   });
 });
 

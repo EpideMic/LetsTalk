@@ -129,7 +129,7 @@ export function createSession(
     eligible.map((q) => q.id),
     random,
   );
-  const limit = config.length === undefined || config.length === 'all' ? ids.length : config.length;
+  const limit = typeof config.length === 'number' ? config.length : ids.length;
   return {
     id: (deps.createId ?? defaultCreateId)(),
     schemaVersion: SESSION_SCHEMA_VERSION,
@@ -139,6 +139,7 @@ export function createSession(
     currentIndex: 0,
     skippedQuestionIds: [],
     status: 'active',
+    ...(config.length === 'endless' ? { endless: true } : {}),
     createdAt: timestamp,
     updatedAt: timestamp,
   };

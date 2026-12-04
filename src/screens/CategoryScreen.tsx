@@ -91,7 +91,13 @@ export function CategoryScreen() {
                   checked={sessionLength === length}
                   onChange={() => dispatch({ type: 'setSessionLength', length })}
                 />
-                <span>{length === 'all' ? t('categories.lengthAll') : length}</span>
+                <span>
+                  {length === 'all'
+                    ? t('categories.lengthAll')
+                    : length === 'endless'
+                      ? t('categories.lengthEndless')
+                      : length}
+                </span>
               </label>
             ))}
           </div>

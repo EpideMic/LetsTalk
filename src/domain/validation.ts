@@ -166,6 +166,7 @@ export function parseSession(value: unknown): GameSession | null {
     currentIndex,
     skippedQuestionIds,
     status: status as GameSession['status'],
+    ...(value.endless === true ? { endless: true } : {}),
     createdAt,
     updatedAt,
   };
