@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.0",
   "description": "Let’s Talk — a conversation card game PWA for people sharing one device.",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
