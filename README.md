@@ -162,4 +162,9 @@ The app uses semantic landmarks and headings, and moves focus to the screen head
 
 ## License
 
-[MIT](LICENSE)
+Let’s Talk is free for personal and other non-commercial use. It may not be used in commercial products.
+
+- **Source code:** [PolyForm Noncommercial License 1.0.0](LICENSE)
+- **Question catalog** (`src/data/questions.json`): [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](LICENSE-CONTENT). You may share and adapt the questions for non-commercial purposes if you give credit and share your changes under the same license.
+
+Versions up to and including 0.3.0 were released under the MIT License.
