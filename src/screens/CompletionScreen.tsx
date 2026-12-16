@@ -1,5 +1,6 @@
 import { useFocusOnMount } from '../components/ScreenHeader';
 import { Logo } from '../components/Logo';
+import { SupportLink } from '../components/SupportLink';
 import { getProgress } from '../domain/gameEngine';
 import { useApp } from '../state/AppContext';
 
@@ -25,6 +26,7 @@ export function CompletionScreen() {
             </div>
           </dl>
         )}
+        <SupportLink className="support-link-quiet" />
       </main>
       <div className="action-bar">
         <button
