@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { SupportLink } from '../components/SupportLink';
 import { LANGUAGES, TEXT_SIZES, THEMES } from '../domain/models';
 import { useApp } from '../state/AppContext';
 
@@ -78,6 +79,8 @@ export function SettingsScreen() {
         <section className="about" aria-labelledby="about-heading">
           <h2 id="about-heading">{t('settings.about')}</h2>
           <p>{t('settings.privacy')}</p>
+          <p>{t('support.body')}</p>
+          <SupportLink />
           <p className="version">{t('settings.version', { version: __APP_VERSION__ })}</p>
         </section>
       </main>

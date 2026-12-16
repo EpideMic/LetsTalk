@@ -809,6 +809,27 @@ input {
   font-size: 0.875rem;
 }
 
+.support-link {
+  align-self: flex-start;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.support-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.support-link-quiet {
+  align-self: center;
+  margin-top: calc(var(--space) * 1.5);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
 .steps {
   display: flex;
   flex-direction: column;
